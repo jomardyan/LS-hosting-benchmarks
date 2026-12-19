@@ -24,6 +24,8 @@ Start with **Low** and click **Run benchmark**. **Standard** is the default prof
 
 ### Reading a report
 
+![Low-intensity run on a local WordPress site showing the score, confidence, category breakdown and cache recommendation](docs/screenshots/benchmark-summary.png)
+
 Each successful measurement scores 0–100 by linear interpolation between the thresholds in [Runner.php](src/Benchmark/Runner.php). A failed required test contributes zero to its category. Unavailable tests and failed optional tests have no category score. Confidence measures coverage of the enabled tests.
 
 [Scorer.php](src/Benchmark/Scorer.php) combines the weighted category average (55%) with total runtime (45%) using thresholds for the selected intensity. The PHP/CPU and database categories each carry 25 weight points, network and application each carry 15, and filesystem and cache each carry 10. Only categories with scores enter the weighted average. A run with no successful measurements earns zero points and zero confidence.
