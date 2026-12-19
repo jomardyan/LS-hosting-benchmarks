@@ -68,7 +68,7 @@ class Page {
 			'hosting-benchmark_page_' . Settings_Page::PAGE_SLUG,
 		);
 		if ( in_array( $hook, $screens, true ) ) {
-			wp_enqueue_style( 'wp-hosting-benchmark-raisingstars', WP_HOSTING_BENCHMARK_URL . 'src/Admin/raisingstars-admin.css', array(), '1.0.0' );
+			wp_enqueue_style( 'wp-hosting-benchmark-raisingstars', WP_HOSTING_BENCHMARK_URL . 'src/Admin/raisingstars-admin.css', array(), '1.1.0' );
 		}
 	}
 
