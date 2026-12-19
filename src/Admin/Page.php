@@ -424,7 +424,7 @@ class Page {
 		echo '.wp-hosting-benchmark-category-card,.wp-hosting-benchmark-environment-item{padding:10px;border:1px solid #dcdcde;background:#fff;}';
 		echo '.wp-hosting-benchmark-category-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}';
 		echo '.wp-hosting-benchmark-category-title{font-weight:600;color:#1d2327;}';
-		echo '.wp-hosting-benchmark-category-score{font-size:18px;line-height:1;font-weight:600;color:#1d2327;}';
+		echo '.wp-hosting-benchmark-category-score{flex-shrink:0;white-space:nowrap;font-size:18px;line-height:1;font-weight:600;color:#1d2327;}';
 		echo '.wp-hosting-benchmark-category-bar{height:6px;margin:10px 0 8px;background:#dcdcde;overflow:hidden;}';
 		echo '.wp-hosting-benchmark-category-bar span{display:block;height:100%;background:var(--wp-hosting-benchmark-tone);}';
 		echo '.wp-hosting-benchmark-category-meta,.wp-hosting-benchmark-environment-label{margin:0;font-size:12px;line-height:1.45;color:#646970;}';
