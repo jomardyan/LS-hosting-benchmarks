@@ -186,18 +186,13 @@ class Page {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'wp-hosting-benchmark' ) );
 		}
 
-		$latest_run   = $this->storage->get_latest_run();
+		$history      = $this->storage->get_history( 200 );
 		$selected_id  = isset( $_GET['benchmark_id'] ) ? sanitize_text_field( wp_unslash( $_GET['benchmark_id'] ) ) : '';
-		$selected_run = $selected_id ? $this->storage->get_run( $selected_id ) : $latest_run;
-		$missing_run  = $selected_id && ! $selected_run;
-
-		if ( ! $selected_run ) {
-			$selected_run = $latest_run;
-			$selected_id  = $selected_run ? $selected_run['id'] : '';
-		}
-
+		$runs_by_id   = array_column( $history, null, 'id' );
+		$missing_run  = '' !== $selected_id && ! isset( $runs_by_id[ $selected_id ] );
+		$selected_run = $runs_by_id[ $selected_id ] ?? $history[0] ?? null;
+		$selected_id  = $selected_run['id'] ?? '';
 		$environment  = $selected_run ? $selected_run['environment'] : $this->runner->get_environment_snapshot();
-		$history      = $this->storage->get_history( 20 );
 
 		echo '<div class="wrap wp-hosting-benchmark-page">';
 		$this->render_inline_assets();
@@ -370,7 +365,7 @@ class Page {
 		echo '.wp-hosting-benchmark-page *{box-sizing:border-box;}';
 		echo '.wp-hosting-benchmark-intro{max-width:860px;margin:6px 0 16px;color:#50575e;}';
 		echo '.wp-hosting-benchmark-selected-report{margin:12px 0 16px;}';
-		echo '.wp-hosting-benchmark-poststuff{padding-top:0;}.wp-hosting-benchmark-poststuff #post-body.columns-2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-right:0;}.wp-hosting-benchmark-poststuff #post-body-content{min-width:0;}.wp-hosting-benchmark-poststuff #postbox-container-1{float:none;width:auto;margin:0;}';
+		echo '#poststuff.wp-hosting-benchmark-poststuff{padding-top:0;min-width:0;}#poststuff.wp-hosting-benchmark-poststuff #post-body.columns-2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin:0;}#poststuff.wp-hosting-benchmark-poststuff #post-body-content{min-width:0;}#poststuff.wp-hosting-benchmark-poststuff #post-body.columns-2 #postbox-container-1{float:none;width:auto;min-width:0;margin:0;}';
 		echo '.wp-hosting-benchmark-card{width:100%;max-width:none;margin:0 0 16px;padding:12px;border:1px solid #c3c4c7;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.04);min-width:0;}';
 		echo '.wp-hosting-benchmark-card-header{display:block;margin:-12px -12px 12px;padding:8px 12px;border-bottom:1px solid #c3c4c7;background:#fff;}';
 		echo '.wp-hosting-benchmark-card-header h2,.wp-hosting-benchmark-card>h2{margin:0;font-size:14px;line-height:1.4;font-weight:600;color:#1d2327;}';
@@ -435,7 +430,7 @@ class Page {
 		echo '.wp-hosting-benchmark-page form[aria-busy="true"] .button[disabled]{cursor:wait;opacity:.75;}';
 		echo '.wp-hosting-benchmark-page .notice{margin:0 0 18px;}';
 		echo '@media (max-width:960px){.wp-hosting-benchmark-summary-grid{grid-template-columns:1fr;}}';
-		echo '@media (max-width:850px){.wp-hosting-benchmark-poststuff #post-body.columns-2{grid-template-columns:1fr;margin-right:0;}.wp-hosting-benchmark-poststuff #postbox-container-1{float:none;width:auto;margin-right:0;}}';
+		echo '@media (max-width:850px){#poststuff.wp-hosting-benchmark-poststuff #post-body.columns-2{grid-template-columns:minmax(0,1fr);}}';
 		echo '@media (max-width:782px){.wp-hosting-benchmark-results-table,.wp-hosting-benchmark-results-table thead,.wp-hosting-benchmark-results-table tbody,.wp-hosting-benchmark-results-table tr,.wp-hosting-benchmark-results-table td{display:block;width:100%;}.wp-hosting-benchmark-results-table thead{position:absolute;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;overflow:hidden;white-space:nowrap;width:1px;}.wp-hosting-benchmark-results-table tr{margin:0 0 12px;border:1px solid #c3c4c7;background:#fff;overflow:hidden;}.wp-hosting-benchmark-results-table td{display:grid;grid-template-columns:minmax(110px,34%) minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-bottom:1px solid #dcdcde;}.wp-hosting-benchmark-results-table td:last-child{border-bottom:0;}.wp-hosting-benchmark-results-table td::before{content:attr(data-label);font-size:11px;font-weight:600;text-transform:uppercase;color:#646970;}}';
 		echo '@media (max-width:600px){.wp-hosting-benchmark-page{margin-right:0;}.wp-hosting-benchmark-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}';
 		echo '@media (max-width:480px){.wp-hosting-benchmark-stat-grid,.wp-hosting-benchmark-category-grid,.wp-hosting-benchmark-environment-grid{grid-template-columns:1fr;}}';
@@ -460,15 +455,8 @@ class Page {
 	 * @return void
 	 */
 	protected function render_controls( $selected_run ) {
-		$levels   = $this->runner->get_intensity_levels();
-		$settings = Storage::get_settings();
-		$default  = isset( $settings['default_intensity'] ) ? $settings['default_intensity'] : 'standard';
-
-		$current_intensity = is_array( $selected_run ) && ! empty( $selected_run['intensity'] ) ? sanitize_key( (string) $selected_run['intensity'] ) : $default;
-
-		if ( ! isset( $levels[ $current_intensity ] ) ) {
-			$current_intensity = isset( $levels[ $default ] ) ? $default : 'standard';
-		}
+		$levels            = $this->runner->get_intensity_levels();
+		$current_intensity = Storage::get_settings()['default_intensity'];
 
 		echo '<div class="postbox wp-hosting-benchmark-card">';
 		echo '<div class="wp-hosting-benchmark-card-header">';
@@ -500,7 +488,7 @@ class Page {
 		echo '<div class="wp-hosting-benchmark-card-header">';
 		echo '<h2>' . esc_html__( 'Export or reset', 'wp-hosting-benchmark' ) . '</h2>';
 		echo '</div>';
-		echo '<p class="wp-hosting-benchmark-card-intro">' . esc_html__( 'Export the currently selected report as JSON, or clear stored history if you want to start a fresh measurement series.', 'wp-hosting-benchmark' ) . '</p>';
+		echo '<p class="wp-hosting-benchmark-card-intro">' . esc_html__( 'Export the currently selected report as JSON or CSV, or clear stored history if you want to start a fresh measurement series.', 'wp-hosting-benchmark' ) . '</p>';
 
 		if ( $selected_run ) {
 			/* translators: 1: formatted value for %s. Message: Selected run: %s */

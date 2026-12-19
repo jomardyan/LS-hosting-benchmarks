@@ -14,15 +14,7 @@ delete_transient( 'wp_hosting_benchmark_cleanup_throttle' );
 delete_transient( 'wp_hosting_benchmark_scheduled_lock' );
 
 // Clear any scheduled cron events for the plugin.
-$cron_hook = 'wp_hosting_benchmark_scheduled_run';
-$timestamp = wp_next_scheduled( $cron_hook );
-
-while ( $timestamp ) {
-	wp_unschedule_event( $timestamp, $cron_hook );
-	$timestamp = wp_next_scheduled( $cron_hook );
-}
-
-wp_clear_scheduled_hook( $cron_hook );
+wp_clear_scheduled_hook( 'wp_hosting_benchmark_scheduled_run' );
 
 global $wpdb;
 

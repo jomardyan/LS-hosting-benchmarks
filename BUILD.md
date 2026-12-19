@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Hayk Jomardyan - Lolisoft.
 
-Full, readable source and development manifests: https://github.com/jomardyan/Hosting-Benchmark-tools-Plugin-WP
+Full, readable source and development manifests: https://github.com/jomardyan/LS-hosting-benchmarks
 
 Source root: `.`. Clone that repository, install Python 3.10+ and PHP for validation. From the repository root run:
 

@@ -110,16 +110,15 @@ class Cron {
 	 * @return void
 	 */
 	public function run_scheduled_benchmark() {
-		if ( get_transient( self::LOCK_TRANSIENT ) ) {
+		$settings = Storage::get_settings();
+		if ( 'disabled' === $settings['schedule'] || get_transient( self::LOCK_TRANSIENT ) ) {
 			return;
 		}
 
 		set_transient( self::LOCK_TRANSIENT, 1, 5 * MINUTE_IN_SECONDS );
 
 		try {
-			$settings  = Storage::get_settings();
-			$intensity = isset( $settings['default_intensity'] ) ? $settings['default_intensity'] : 'standard';
-			$this->runner->run_benchmark( $intensity );
+			$this->runner->run_benchmark( $settings['default_intensity'] );
 		} catch ( \Throwable $throwable ) {
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log

@@ -91,7 +91,10 @@ class Csv_Exporter {
 					'metric_unit',
 					'duration_ms',
 					'ops_per_second',
-				)
+				),
+				',',
+				'"',
+				''
 			);
 
 			$results = isset( $run['results'] ) && is_array( $run['results'] ) ? $run['results'] : array();
@@ -114,7 +117,10 @@ class Csv_Exporter {
 						(string) ( isset( $result['metric_unit'] ) ? $result['metric_unit'] : '' ),
 						(string) ( isset( $result['duration_ms'] ) ? $result['duration_ms'] : '' ),
 						(string) ( isset( $result['ops_per_second'] ) ? $result['ops_per_second'] : '' ),
-					)
+					),
+					',',
+					'"',
+					''
 				);
 			}
 

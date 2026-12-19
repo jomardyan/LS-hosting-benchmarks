@@ -1,7 +1,7 @@
 param(
 	[string]$PluginSlug = 'wp-hosting-benchmark',
 	[string]$MainFile = 'wp-hosting-benchmark.php',
-	[string]$OutputDir = 'dist'
+	[string]$OutputDir = 'dist/build'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,7 +22,11 @@ if (-not $versionMatch.Success) {
 
 $version = $versionMatch.Groups[1].Value.Trim()
 $outputRoot = Join-Path $repoRoot $OutputDir
-$stageRoot = Join-Path $outputRoot $PluginSlug
+if ($PluginSlug -notmatch '^[a-zA-Z0-9_-]+$' -or $version -notmatch '^\d+\.\d+\.\d+$') {
+	throw "Invalid plugin slug or version"
+}
+$workDir = Join-Path $outputRoot (".package." + [guid]::NewGuid().ToString())
+$stageRoot = Join-Path $workDir $PluginSlug
 $zipPath = Join-Path $outputRoot ("{0}-{1}.zip" -f $PluginSlug, $version)
 
 
@@ -31,53 +35,52 @@ $includePaths = @(
 	'readme.txt',
 	'uninstall.php',
 	'src',
-	'languages'
+	'languages',
+	'LICENSE'
 )
-
-if (Test-Path -LiteralPath $outputRoot) {
-	Remove-Item -LiteralPath $outputRoot -Recurse -Force
-}
 
 New-Item -ItemType Directory -Path $stageRoot -Force | Out-Null
 
-foreach ($entry in $includePaths) {
-	$sourcePath = Join-Path $repoRoot $entry
-
-	if (-not (Test-Path -LiteralPath $sourcePath)) {
-		continue
-	}
-
-	$destinationPath = Join-Path $stageRoot $entry
-	$sourceItem = Get-Item -LiteralPath $sourcePath
-
-	if ($sourceItem.PSIsContainer) {
-		Copy-Item -LiteralPath $sourcePath -Destination $destinationPath -Recurse -Force
-	} else {
-		Copy-Item -LiteralPath $sourcePath -Destination $destinationPath -Force
-	}
-}
-
-if (Test-Path -LiteralPath $zipPath) {
-	Remove-Item -LiteralPath $zipPath -Force
-}
-
-Add-Type -AssemblyName System.IO.Compression
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-
-$zipArchive = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
-
 try {
-	$files = Get-ChildItem -LiteralPath $stageRoot -Recurse -File
+	foreach ($entry in $includePaths) {
+		$sourcePath = Join-Path $repoRoot $entry
 
-	foreach ($file in $files) {
-		$entryName = $file.FullName.Substring($outputRoot.Length + 1).Replace('\', '/')
-		[System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zipArchive, $file.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+		if (-not (Test-Path -LiteralPath $sourcePath)) {
+			throw "Missing required file: $entry"
+		}
+
+		$destinationPath = Join-Path $stageRoot $entry
+		$sourceItem = Get-Item -LiteralPath $sourcePath
+
+		if ($sourceItem.PSIsContainer) {
+			Copy-Item -LiteralPath $sourcePath -Destination $destinationPath -Recurse -Force
+		} else {
+			Copy-Item -LiteralPath $sourcePath -Destination $destinationPath -Force
+		}
 	}
+
+	$temporaryZip = Join-Path $workDir "plugin.zip"
+
+	Add-Type -AssemblyName System.IO.Compression
+	Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+	$zipArchive = [System.IO.Compression.ZipFile]::Open($temporaryZip, [System.IO.Compression.ZipArchiveMode]::Create)
+
+	try {
+		$files = Get-ChildItem -LiteralPath $stageRoot -Recurse -File
+
+		foreach ($file in $files) {
+			$entryName = $file.FullName.Substring($workDir.Length + 1).Replace('\', '/')
+			[System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zipArchive, $file.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+		}
+	}
+	finally {
+		$zipArchive.Dispose()
+	}
+	Move-Item -LiteralPath $temporaryZip -Destination $zipPath -Force
 }
 finally {
-	$zipArchive.Dispose()
+	Remove-Item -LiteralPath $workDir -Recurse -Force
 }
-
-Remove-Item -LiteralPath $stageRoot -Recurse -Force
 
 Write-Host "Built archive: $zipPath"

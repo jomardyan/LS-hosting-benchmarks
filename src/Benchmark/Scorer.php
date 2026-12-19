@@ -83,6 +83,7 @@ class Scorer {
 		$category_scores     = array();
 		$planned_confidence  = 0.0;
 		$earned_confidence   = 0.0;
+		$has_measurement     = false;
 		$total_weight        = 0.0;
 		$weighted_total      = 0.0;
 
@@ -106,6 +107,7 @@ class Scorer {
 			++$category_scores[ $result['category'] ]['test_count'];
 
 			if ( 'success' === $result['status'] && ! empty( $result['scoring'] ) ) {
+				$has_measurement = true;
 				$score = $this->score_single_metric( $result['scoring'] );
 				$category_scores[ $result['category'] ]['test_scores'][] = $score;
 				$earned_confidence += $confidence_weight;
@@ -128,7 +130,7 @@ class Scorer {
 		}
 
 		$base_overall         = $total_weight > 0 ? (int) round( $weighted_total / $total_weight ) : 0;
-		$runtime_score        = $this->score_total_runtime( $total_duration_ms, $intensity );
+		$runtime_score        = $has_measurement ? $this->score_total_runtime( $total_duration_ms, $intensity ) : null;
 		$runtime_weight       = 45;
 		$category_weight      = 100 - $runtime_weight;
 		$overall              = $base_overall;
@@ -142,7 +144,7 @@ class Scorer {
 			'base_overall'    => $base_overall,
 			'runtime_score'   => null === $runtime_score ? null : round( $runtime_score, 2 ),
 			'runtime_weight'  => $runtime_weight,
-			'confidence' => $planned_confidence > 0 ? (int) round( ( $earned_confidence / $planned_confidence ) * 100 ) : 100,
+			'confidence' => $has_measurement ? (int) round( ( $earned_confidence / $planned_confidence ) * 100 ) : 0,
 			'categories' => $category_scores,
 		);
 	}

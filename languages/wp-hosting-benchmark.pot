@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: LS Hosting Benchmarks 1.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/jomardyan/Hosting-Benchmark-tools-Plugin-WP\n"
+"Report-Msgid-Bugs-To: https://github.com/jomardyan/LS-hosting-benchmarks\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"

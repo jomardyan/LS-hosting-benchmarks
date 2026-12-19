@@ -14,7 +14,7 @@ SOURCE_ZIP ?= dist/source.zip
 
 PLUGIN_SLUG  ?= wp-hosting-benchmark
 MAIN_FILE    ?= wp-hosting-benchmark.php
-OUTPUT_DIR   ?= dist
+OUTPUT_DIR   ?= dist/build
 VERSION_PART ?= patch
 NEW_VERSION  ?=
 
@@ -56,7 +56,7 @@ install: ## Install declared development dependencies
 	"$(PHP)" --version
 
 dev: ## Show local development setup guidance
-	@echo "Install this plugin in a local WordPress/WooCommerce environment; see README.md."
+	@echo "Install this plugin in a local WordPress environment; see README.md."
 
 test: ## Run the project regression suite
 	"$(PHP)" tests/regression.php
@@ -70,8 +70,7 @@ audit-lint: makefile-check ## Run the CI source quality checks
 audit-test: ## Run the complete CI regression suite
 	"$(PHP)" tests/regression.php
 
-audit-build: ## Run the CI build checks
-	"$(PYTHON)" tools/check_sources.py
+audit-build: build ## Package the current private edition in CI
 
 audit-security: ## Run the CI security checks
 	"$(GITLEAKS)" git --redact --no-banner

@@ -1,13 +1,13 @@
 === LS Hosting Benchmarks ===
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: benchmark, performance, hosting, diagnostics, admin
 
-Benchmarks safe hosting performance from the WordPress admin area and stores a clear report with history and JSON export.
+Measure WordPress hosting performance, compare reports over time and export results in JSON or CSV.
 
 == Description ==
 
@@ -15,17 +15,17 @@ LS Hosting Benchmarks runs short, shared-hosting-safe diagnostics for PHP, CPU, 
 
 Features include:
 
-* Admin-only benchmark execution
+* Administrator dashboard, WP-CLI commands and optional daily or weekly WP-Cron runs
 * Transparent 0-100 scoring with category scores
 * Real-world content query and REST API request coverage
 * Environment details and recommendations
-* Benchmark history
-* JSON export
+* Configurable history, side-by-side comparisons and Site Health integration
+* JSON and CSV exports
 * Uninstall cleanup
 
 == Installation ==
 
-1. Upload the plugin to `/wp-content/plugins/wp-hosting-benchmark/`.
+1. Upload the installation ZIP under Plugins → Add New Plugin → Upload Plugin.
 2. Activate the plugin through the Plugins screen in WordPress.
 3. Open the **LS Hosting Benchmarks** admin page.
 
@@ -37,7 +37,7 @@ Yes. The benchmarks are intentionally short, non-destructive, and guarded agains
 
 = Does this expose public benchmark endpoints? =
 
-No. Benchmark actions are admin-only and require `manage_options` plus valid nonces.
+No. Dashboard actions require `manage_options` and valid nonces.
 
 = Where is history stored? =
 
@@ -85,5 +85,5 @@ Benchmark results and environment information are stored in site options and inc
 
 == Source code ==
 
-Human-readable source and build inputs: https://github.com/jomardyan/Hosting-Benchmark-tools-Plugin-WP
-See BUILD.txt in the installation ZIP for the exact source root and reproducible build command.
+Human-readable source and build inputs: https://github.com/jomardyan/LS-hosting-benchmarks
+See BUILD.md in the repository for the directory edition build instructions.

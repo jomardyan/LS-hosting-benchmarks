@@ -157,14 +157,14 @@ class Settings_Page {
 			echo '<option value="' . esc_attr( $value ) . '" ' . selected( $settings['schedule'], $value, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'Scheduled runs use the default intensity setting and rely on WP-Cron. They are skipped if a run is already in progress.', 'wp-hosting-benchmark' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Scheduled runs use the default intensity setting and rely on WP-Cron. They are skipped if another scheduled benchmark is in progress.', 'wp-hosting-benchmark' ) . '</p>';
 		echo '</td></tr>';
 
 		echo '</tbody></table>';
 
 		// Disabled tests.
-		echo '<h2>' . esc_html__( 'Active tests', 'wp-hosting-benchmark' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Uncheck any benchmark you want to exclude. Disabling a test reduces runtime but may lower the confidence of category and overall scores.', 'wp-hosting-benchmark' ) . '</p>';
+		echo '<h2>' . esc_html__( 'Excluded tests', 'wp-hosting-benchmark' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Check the tests you want to skip. Leave at least one test enabled. Compare scores only across runs with the same tests.', 'wp-hosting-benchmark' ) . '</p>';
 		echo '<table class="form-table" role="presentation"><tbody>';
 
 		$disabled = isset( $settings['disabled_tests'] ) ? (array) $settings['disabled_tests'] : array();

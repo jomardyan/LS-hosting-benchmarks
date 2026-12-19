@@ -147,7 +147,7 @@ class Storage {
 		 *
 		 * @param int $limit Maximum stored runs.
 		 */
-		return (int) apply_filters( 'wp_hosting_benchmark_history_limit', $limit );
+		return max( 1, (int) apply_filters( 'wp_hosting_benchmark_history_limit', $limit ) );
 	}
 
 	/**

@@ -80,6 +80,10 @@ class Runner {
 		$profile        = $this->get_intensity_profile( $intensity );
 		$guard          = new Time_Guard();
 		$tests          = $this->get_active_tests();
+		if ( empty( $tests ) ) {
+			throw new \RuntimeException( esc_html__( 'Enable at least one benchmark in Settings before running a test.', 'wp-hosting-benchmark' ) );
+		}
+
 		$results        = array();
 		$environment    = $this->get_environment_details();
 		$benchmark_time = microtime( true );
@@ -480,12 +484,12 @@ class Runner {
 				$guard->enforce_every( $index, 2, $test['label'] );
 				$file_path = trailingslashit( $benchmark_dir ) . 'benchmark-' . wp_generate_password( 8, false, false ) . '-' . $index . '.tmp';
 
-				if ( false === file_put_contents( $file_path, $payload ) ) {
+				$created[] = $file_path;
+				if ( $file_size !== file_put_contents( $file_path, $payload ) ) {
 					throw new \RuntimeException( __( 'A temporary benchmark file could not be written.', 'wp-hosting-benchmark' ) );
 				}
 
-				$created[] = $file_path;
-				$contents  = file_get_contents( $file_path );
+				$contents = file_get_contents( $file_path );
 
 				if ( false === $contents || strlen( $contents ) !== $file_size ) {
 					throw new \RuntimeException( __( 'A temporary benchmark file could not be read back reliably.', 'wp-hosting-benchmark' ) );
@@ -562,13 +566,12 @@ class Runner {
 					throw new \RuntimeException( __( 'The object cache could not store a benchmark value.', 'wp-hosting-benchmark' ) );
 				}
 
-				$value = wp_cache_get( $key, $group );
+				$keys[] = $key;
+				$value  = wp_cache_get( $key, $group );
 
 				if ( (string) $value !== (string) $index ) {
 					throw new \RuntimeException( __( 'The object cache returned an unexpected benchmark value.', 'wp-hosting-benchmark' ) );
 				}
-
-				$keys[] = $key;
 			}
 		} finally {
 			foreach ( $keys as $key ) {
@@ -620,13 +623,12 @@ class Runner {
 					throw new \RuntimeException( __( 'A benchmark transient could not be written.', 'wp-hosting-benchmark' ) );
 				}
 
-				$value = get_transient( $key );
+				$keys[] = $key;
+				$value  = get_transient( $key );
 
 				if ( (string) $value !== (string) $index ) {
 					throw new \RuntimeException( __( 'A benchmark transient could not be read back reliably.', 'wp-hosting-benchmark' ) );
 				}
-
-				$keys[] = $key;
 			}
 		} finally {
 			foreach ( $keys as $key ) {
@@ -752,7 +754,7 @@ class Runner {
 
 		for ( $index = 1; $index <= $iterations; $index++ ) {
 			$guard->enforce_every( $index, 1, $test['label'] );
-			$response = wp_remote_get( $request_url, $this->get_loopback_http_args( (int) $profile['http_timeout'] ) );
+			$response = wp_remote_get( $request_url, $this->get_loopback_http_args( $guard->http_timeout( $profile['http_timeout'] ) ) );
 
 			if ( is_wp_error( $response ) ) {
 				return $this->build_failure_result( $test, $response->get_error_message(), $this->elapsed_ms( $started_at ), $index - 1 );
@@ -773,7 +775,7 @@ class Runner {
 				);
 			}
 
-			$payload = json_decode( wp_remote_retrieve_body( $response ), true );
+			$payload = json_decode( wp_remote_retrieve_body( $response ) );
 
 			if ( ! is_array( $payload ) ) {
 				return $this->build_failure_result( $test, __( 'The REST posts benchmark returned an unexpected JSON payload.', 'wp-hosting-benchmark' ), $this->elapsed_ms( $started_at ), $index );
@@ -819,7 +821,7 @@ class Runner {
 		$test        = $this->get_test_by_slug( 'loopback_latency' );
 		$guard->enforce( $test['label'] );
 		$started_at  = microtime( true );
-		$response    = wp_remote_get( home_url( '/' ), $this->get_loopback_http_args( (int) $profile['http_timeout'] ) );
+		$response    = wp_remote_get( home_url( '/' ), $this->get_loopback_http_args( $guard->http_timeout( $profile['http_timeout'] ) ) );
 		$duration_ms = $this->elapsed_ms( $started_at );
 
 		if ( is_wp_error( $response ) ) {
@@ -882,7 +884,7 @@ class Runner {
 		$response   = wp_remote_post(
 			admin_url( 'admin-post.php' ),
 			array(
-				'timeout'     => (int) $profile['http_timeout'],
+				'timeout'     => $guard->http_timeout( $profile['http_timeout'] ),
 				'redirection' => 0,
 				'sslverify'   => $this->should_verify_loopback_ssl(),
 				'cookies'     => $cookies,
@@ -1047,9 +1049,7 @@ class Runner {
 	/**
 	 * Get the tests that should run given current settings.
 	 *
-	 * Tests listed in the `disabled_tests` setting are removed. Tests required
-	 * for category scoring may be retained; we still allow the user to disable
-	 * any test slug — the scorer treats missing tests as unavailable.
+	 * Excluded tests do not contribute to category scores or confidence.
 	 *
 	 * @return array
 	 */
@@ -1356,7 +1356,7 @@ class Runner {
 		}
 
 		foreach ( $results as $result ) {
-			if ( 'object_cache' === $result['slug'] && 'unavailable' === $result['status'] ) {
+			if ( 'object_cache' === $result['slug'] && 'unavailable' === $result['status'] && ! wp_using_ext_object_cache() ) {
 				$recommendations[] = __( 'No persistent object cache was detected. Redis or Memcached can improve WordPress admin, cache, and transient-heavy workloads.', 'wp-hosting-benchmark' );
 			}
 
@@ -1424,7 +1424,7 @@ class Runner {
 	 * @return bool
 	 */
 	protected function is_successful_http_status( $status_code ) {
-		return $status_code >= 200 && $status_code < 400;
+		return $status_code >= 200 && $status_code < 300;
 	}
 
 	/**
@@ -1468,7 +1468,7 @@ class Runner {
 	 */
 	protected function get_loopback_http_args( $timeout ) {
 		return array(
-			'timeout'     => max( 3, $timeout ),
+			'timeout'     => $timeout,
 			'redirection' => 3,
 			'sslverify'   => $this->should_verify_loopback_ssl(),
 			'headers'     => array(

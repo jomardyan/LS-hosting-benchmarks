@@ -51,6 +51,23 @@ class Time_Guard {
 	}
 
 	/**
+	 * Keep each outbound probe within the remaining whole-second budget.
+	 * Some HTTP transports round fractional timeouts up to one second.
+	 *
+	 * @param int $timeout Requested timeout in seconds.
+	 * @return int
+	 */
+	public function http_timeout( $timeout ) {
+		$remaining = floor( $this->allowed_runtime_seconds - ( microtime( true ) - $this->started_at ) );
+
+		if ( $remaining < 1 ) {
+			throw new Execution_Limit_Exception( esc_html__( 'Skipped to avoid reaching the server execution time limit.', 'wp-hosting-benchmark' ) );
+		}
+
+		return min( (int) $remaining, max( 1, (int) $timeout ) );
+	}
+
+	/**
 	 * Throw when the benchmark is too close to the PHP execution limit.
 	 *
 	 * @param string $context Current benchmark label.
@@ -96,6 +113,6 @@ class Time_Guard {
 
 		$buffer = min( 3.0, max( 1.0, $max_execution_time * 0.15 ) );
 
-		return max( 2.0, min( 20.0, $max_execution_time - $buffer ) );
+		return max( 0.0, min( 20.0, $max_execution_time - $buffer ) );
 	}
 }

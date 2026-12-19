@@ -1,172 +1,67 @@
 # LS Hosting Benchmarks
 
-LS Hosting Benchmarks is a WordPress plugin that lets administrators run short, safe hosting benchmarks from wp-admin and review a clear report with scores, raw metrics, environment details, history, and JSON export.
+Measure how your WordPress site performs before and after a hosting change, a plugin update or a cache configuration change. Run the same tests twice and use **Compare runs** to see how individual measurements and the overall score changed.
 
-## File tree
+## Install
 
-```text
-wp-hosting-benchmark.php
-uninstall.php
-README.md
-readme.txt
-src/
-  Admin/
-    Page.php
-  Benchmark/
-    Runner.php
-    Scorer.php
-    Time_Guard.php
-  Export/
-    Json_Exporter.php
-  Plugin.php
-  Storage.php
+Requires WordPress 6.5 or later, PHP 7.4 or later and an administrator with `manage_options`. The filesystem test needs write access to the WordPress uploads directory.
+
+1. From a Git checkout, run `make build`. This creates `dist/build/wp-hosting-benchmark-<version>.zip`. See [Build and test](#build-and-test) for prerequisites. The older archive directly under `dist/` is a historical release.
+2. In WordPress, choose **Plugins → Add New Plugin → Upload Plugin**, select the new ZIP, then install and activate **LS Hosting Benchmarks**.
+3. Open **LS Hosting Benchmarks → Dashboard**. On multisite, activate the plugin separately on each site you want to measure.
+
+The [WordPress.org edition](WORDPRESS-ORG.md) has a different plugin folder. Both editions use the same settings and history. Keep one edition active per site.
+
+## Run and compare benchmarks
+
+Start with **Low** and click **Run benchmark**. **Standard** is the default profile. **High** runs more iterations and asks for confirmation in the dashboard. Run heavier tests off-peak.
+
+- Check **Detailed result table** for throughput, latency, failures and skipped tests. The 13 tests cover PHP, CPU, memory, database reads and writes, autoloaded options, uploads, persistent object cache, transients, content queries, the REST posts collection, homepage loopback and authenticated WordPress bootstrap.
+- Choose **View** in **Benchmark history** to inspect an earlier result. **Export JSON** includes the environment snapshot, scores and detailed results. **Export CSV** writes one row per test. Review exports before sharing them because they can include server details and error messages.
+- Open **Compare runs** after recording at least two reports. Compare the same intensity and enabled tests under similar site traffic. Differences are calculated as run B minus run A.
+- In **Settings**, choose a default intensity, keep 1–200 runs (50 by default), or select tests to skip. The retention limit applies when the next report is saved. **Clear all history** deletes stored reports.
+- Scheduling is off by default. Daily and weekly runs depend on WP-Cron and use the configured intensity. **Tools → Site Health** shows the latest score and loopback measurement.
+
+### Reading a report
+
+Each successful measurement scores 0–100 by linear interpolation between the thresholds in [Runner.php](src/Benchmark/Runner.php). A failed required test contributes zero to its category. Unavailable tests and failed optional tests have no category score. Confidence measures coverage of the enabled tests.
+
+[Scorer.php](src/Benchmark/Scorer.php) combines the weighted category average (55%) with total runtime (45%) using thresholds for the selected intensity. The PHP/CPU and database categories each carry 25 weight points, network and application each carry 15, and filesystem and cache each carry 10. Only categories with scores enter the weighted average. A run with no successful measurements earns zero points and zero confidence.
+
+### Troubleshooting
+
+- An unavailable object cache test is expected without a persistent cache such as Redis or Memcached.
+- The web server must be able to reach its own homepage, REST API and admin URL. Check DNS, TLS and request filtering if loopbacks fail. A single-worker development server may block while waiting for itself.
+- The bootstrap probe requires a logged-in administrator's cookies. It is normally unavailable in WP-CLI and WP-Cron. A time limit can also cause later tests to be skipped.
+- The plugin stores reports in the non-autoloaded `wp_hosting_benchmark_history` option. Deactivation clears the schedule and keeps the reports. Uninstall removes settings and history for the current site.
+
+## WP-CLI
+
+Run these commands from the WordPress installation with the plugin active.
+
+```sh
+wp hosting-benchmark run --intensity=low
+wp hosting-benchmark list --limit=5
+wp hosting-benchmark export > latest-report.json
 ```
 
-## Installation
+Use a run ID from the list with `wp hosting-benchmark export <id>` or `wp hosting-benchmark delete <id>`. Omitting `--intensity` uses the saved default.
 
-1. Copy the plugin folder into `wp-content/plugins/wp-hosting-benchmark`.
-2. Activate **LS Hosting Benchmarks** from the WordPress Plugins screen.
-3. Open **LS Hosting Benchmarks** from the WordPress admin menu.
+## Build and test
 
-## Build ZIP
+Use Git, GNU Make, Python 3.10+, PHP CLI and Bash with `zip` on Linux or macOS. On Windows, use Git Bash and PowerShell. No Composer packages are required.
 
-To create a WordPress-ready plugin ZIP that contains only distributable plugin files:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/build-plugin.ps1
+```sh
+make test                 # Isolated PHP regressions with WordPress test doubles
+make check                # Output safety checks, syntax, regressions and installable ZIP
+make build                # Rebuild the private ZIP without changing the version
+make wordpress-org-check  # Check translation domains and build the directory edition
 ```
 
-If you use `make`, the same build is available as:
+`make package` archives the committed sources for development. For WordPress installation use a ZIP from `make build` or `make wordpress-org-check`.
 
-```bash
-make zip
-```
+See the [Make reference](MAKEFILE.md), [verification guide](docs/repository-verification.md) and [maintenance audit](AUDIT-2026-11-09.md) for additional commands and test scope.
 
-The archive is written to `dist/wp-hosting-benchmark-<version>.zip`.
+## License
 
-### Playground quick start
-
-From the plugin root, you can mount the plugin into a disposable Playground site:
-
-```bash
-npx @wp-playground/cli@latest server --auto-mount
-```
-
-Then open `/wp-admin/admin.php?page=wp-hosting-benchmark` inside the Playground instance.
-
-## Usage
-
-1. Choose an intensity level: Low, Standard, or High.
-2. Click **Run benchmark**.
-3. Review the latest summary, detailed result table, environment details, and benchmark history.
-4. Use **Export JSON** to download the selected run.
-5. Use **Clear history** to remove stored benchmark data.
-
-## What the plugin benchmarks
-
-- PHP execution speed
-- CPU calculation speed
-- Memory allocation speed
-- WordPress database read speed
-- WordPress database write speed using temporary benchmark records
-- Autoloaded options footprint
-- Filesystem write and read speed inside uploads
-- Object cache performance when available
-- Transient API performance
-- Real-world content query performance
-- REST posts collection latency
-- HTTP loopback latency
-- Basic WordPress bootstrap timing through an internal admin-only probe
-
-## Security notes
-
-- All benchmark actions require `manage_options`.
-- All form actions and exports use WordPress nonces.
-- No public benchmark endpoint is exposed.
-- The internal bootstrap timing probe runs through authenticated `admin-post.php` only.
-- Temporary database rows and temporary files are deleted after each run.
-- Benchmarks never write outside the uploads directory.
-- Results stay on the site and are never sent to external servers.
-- The plugin does not collect personal data.
-
-## Storage model
-
-Benchmark history is stored in the non-autoloaded option `wp_hosting_benchmark_history`.
-Temporary database write tests use short-lived `wp_hosting_benchmark_temp_*` option rows and delete them immediately after the test completes.
-
-## Scoring logic
-
-The scoring model is intentionally transparent.
-
-- Each successful test exposes one primary raw metric.
-- Each metric defines a `poor` threshold and an `excellent` threshold in code.
-- Scores are calculated by linear interpolation from 0 to 100 between those thresholds.
-- Better-than-excellent values clamp at 100.
-- Worse-than-poor values clamp at 0.
-- Category scores are averages of their available test scores.
-- Category quality contributes 55% of the overall score.
-- Total benchmark runtime contributes 45% of the overall score, using intensity-aware thresholds so slow end-to-end runs are penalized directly.
-- Confidence is tracked separately so optional or unavailable tests reduce trust in the report without crashing the plugin.
-
-### Category weights
-
-- PHP and CPU: 25
-- Database: 25
-- Filesystem: 10
-- Cache: 10
-- Network loopback: 15
-- Real-world WordPress: 15
-
-## Performance safety
-
-- Default intensity is Standard.
-- High intensity shows a confirmation prompt before it runs.
-- All tests are intentionally short and shared-hosting-safe.
-- The time guard stops remaining tests before the request gets too close to PHP's execution limit.
-- Failed or unavailable tests are reported individually and do not break the full run.
-
-## Testing checklist
-
-- Activate the plugin with `WP_DEBUG` enabled and confirm no fatal errors occur.
-- Open the admin page and confirm the menu loads for administrators only.
-- Run benchmarks using Low and Standard intensity.
-- Confirm High intensity shows a confirmation dialog.
-- Confirm a failed optional test, such as missing persistent object cache, renders as unavailable rather than crashing.
-- Confirm the content query and REST request benchmarks return informative results on a typical site.
-- Confirm benchmark history stores multiple runs and can be cleared.
-- Confirm JSON export downloads the selected run.
-- Confirm temporary files are removed from uploads after the filesystem test.
-- Confirm temporary `wp_hosting_benchmark_temp_*` option rows are removed after the database write test.
-- Confirm uninstall removes stored history and temporary benchmark options.
-
-## Suggested future improvements
-
-- Add multisite-aware site targeting and network summaries.
-- Add optional CSV export alongside JSON.
-- Add trend charts for repeated benchmark history.
-- Add a WP-CLI command for scripted benchmark runs in controlled environments.
-- Add automated Playground or wp-env smoke tests once a local test harness is introduced.
-
-## Notes for local tooling
-
-This repository does not include WordPress stubs or Composer dependencies, so some IDE static analysis tools will flag core WordPress functions as undefined outside a live WordPress environment. The plugin files themselves pass `php -l` syntax validation.
-
-## Contributor verification
-
-See [repository verification](docs/repository-verification.md) for reproducible local commands, CI, security scanning, packaging, and validation limits.
-
-## Copyright
-
-Copyright (c) 2026 Hayk Jomardyan - Lolisoft. Existing licenses and third-party notices remain in effect.
-
-## WordPress.org upload package
-
-See [WORDPRESS-ORG.md](WORDPRESS-ORG.md) for the exact upload archive, reproducible build command, source and license information, validation status, and remaining review requirements.
-
-## Make commands
-
-See [MAKEFILE.md](MAKEFILE.md) for targets, Windows prerequisites, tool overrides, and safe cleanup.
-
-## Maintenance verification — 1.1.2
-
-See [the maintenance audit](AUDIT-2026-11-09.md) for changes, exact test scope, dependency advisories and remaining integration limits. The audit covers WordPress 7.1.4 and PHP 8.2–8.5; its startup checks do not certify external service accounts.
+[GPL-2.0-or-later](LICENSE). Copyright (c) 2026 Hayk Jomardyan - Lolisoft. Existing licenses and third-party notices remain in effect.

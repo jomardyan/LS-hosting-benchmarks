@@ -112,7 +112,8 @@ class Compare_Page {
 		}
 
 		if ( $run_a['id'] === $run_b['id'] ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Please pick two different runs to compare.', 'wp-hosting-benchmark' ) . '</p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Please pick two different runs to compare.', 'wp-hosting-benchmark' ) . '</p></div></div>';
+			return;
 		}
 
 		$this->render_summary_table( $run_a, $run_b );
