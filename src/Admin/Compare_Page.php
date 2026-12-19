@@ -75,7 +75,7 @@ class Compare_Page {
 
 		$history = $this->storage->get_history( 200 );
 
-		echo '<div class="wrap">';
+		echo '<div class="wrap rsa-suite">';
 		echo '<h1>' . esc_html__( 'Compare benchmark runs', 'wp-hosting-benchmark' ) . '</h1>';
 
 		if ( count( $history ) < 2 ) {

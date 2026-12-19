@@ -50,9 +50,26 @@ class Page {
 	 */
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'register_menu' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 		add_action( 'admin_post_wp_hosting_benchmark_run', array( $this, 'handle_run' ) );
 		add_action( 'admin_post_wp_hosting_benchmark_delete_run', array( $this, 'handle_delete_run' ) );
 		add_action( 'admin_post_wp_hosting_benchmark_clear_history', array( $this, 'handle_clear_history' ) );
+	}
+
+	/**
+	 * Load the shared admin theme only for the three benchmark screens.
+	 *
+	 * @param string $hook Admin screen hook.
+	 */
+	public function enqueue_styles( $hook ) {
+		$screens = array(
+			'toplevel_page_wp-hosting-benchmark',
+			'hosting-benchmark_page_' . Compare_Page::PAGE_SLUG,
+			'hosting-benchmark_page_' . Settings_Page::PAGE_SLUG,
+		);
+		if ( in_array( $hook, $screens, true ) ) {
+			wp_enqueue_style( 'wp-hosting-benchmark-raisingstars', WP_HOSTING_BENCHMARK_URL . 'src/Admin/raisingstars-admin.css', array(), '1.0.0' );
+		}
 	}
 
 	/**
@@ -194,7 +211,7 @@ class Page {
 		$selected_id  = $selected_run['id'] ?? '';
 		$environment  = $selected_run ? $selected_run['environment'] : $this->runner->get_environment_snapshot();
 
-		echo '<div class="wrap wp-hosting-benchmark-page">';
+		echo '<div class="wrap rsa-suite wp-hosting-benchmark-page">';
 		$this->render_inline_assets();
 		echo '<h1>' . esc_html__( 'LS Hosting Benchmarks', 'wp-hosting-benchmark' ) . '</h1>';
 		echo '<p class="wp-hosting-benchmark-intro">' . esc_html__( 'Run short, hosting-safe benchmarks from the admin area, review real-world WordPress performance signals, and translate the results into a clear hosting verdict.', 'wp-hosting-benchmark' ) . '</p>';
@@ -366,8 +383,8 @@ class Page {
 		echo '.wp-hosting-benchmark-intro{max-width:860px;margin:6px 0 16px;color:#50575e;}';
 		echo '.wp-hosting-benchmark-selected-report{margin:12px 0 16px;}';
 		echo '#poststuff.wp-hosting-benchmark-poststuff{padding-top:0;min-width:0;}#poststuff.wp-hosting-benchmark-poststuff #post-body.columns-2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin:0;}#poststuff.wp-hosting-benchmark-poststuff #post-body-content{min-width:0;}#poststuff.wp-hosting-benchmark-poststuff #post-body.columns-2 #postbox-container-1{float:none;width:auto;min-width:0;margin:0;}';
-		echo '.wp-hosting-benchmark-card{width:100%;max-width:none;margin:0 0 16px;padding:12px;border:1px solid #c3c4c7;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.04);min-width:0;}';
-		echo '.wp-hosting-benchmark-card-header{display:block;margin:-12px -12px 12px;padding:8px 12px;border-bottom:1px solid #c3c4c7;background:#fff;}';
+		echo '.wp-hosting-benchmark-card{width:100%;max-width:none;margin:0 0 16px;padding:12px;border:1px solid var(--rsa-line);border-radius:var(--rsa-radius);background:#fff;min-width:0;}';
+		echo '.wp-hosting-benchmark-card-header{display:block;margin:-12px -12px 12px;padding:8px 12px;border-bottom:1px solid var(--rsa-line);border-radius:var(--rsa-radius) var(--rsa-radius) 0 0;background:var(--rsa-soft);}';
 		echo '.wp-hosting-benchmark-card-header h2,.wp-hosting-benchmark-card>h2{margin:0;font-size:14px;line-height:1.4;font-weight:600;color:#1d2327;}';
 		echo '.wp-hosting-benchmark-section-label{display:none;}';
 		echo '.wp-hosting-benchmark-card-intro,.wp-hosting-benchmark-card .description,.wp-hosting-benchmark-subtle{color:#646970;}';

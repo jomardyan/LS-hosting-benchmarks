@@ -116,10 +116,10 @@ class Settings_Page {
 		$plugin   = wp_hosting_benchmark();
 		$tests    = $plugin && method_exists( $plugin, 'get_runner' ) ? $plugin->get_runner()->get_all_tests() : array();
 
-		echo '<div class="wrap">';
+		echo '<div class="wrap rsa-suite">';
 		echo '<h1>' . esc_html__( 'LS Hosting Benchmarks Settings', 'wp-hosting-benchmark' ) . '</h1>';
 		echo '<p>' . esc_html__( 'Configure the default benchmark behaviour, retention, scheduled runs, and which tests should be included.', 'wp-hosting-benchmark' ) . '</p>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'options.php' ) ) . '">';
+		echo '<form class="rsa-panel" method="post" action="' . esc_url( admin_url( 'options.php' ) ) . '">';
 		settings_fields( self::OPTION_GROUP );
 
 		echo '<h2>' . esc_html__( 'Defaults', 'wp-hosting-benchmark' ) . '</h2>';
