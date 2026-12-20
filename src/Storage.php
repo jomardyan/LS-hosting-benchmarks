@@ -274,6 +274,10 @@ class Storage {
 	public function insert_temporary_record( $option_name, $option_value ) {
 		global $wpdb;
 
+		if ( ! is_string( $option_name ) || 0 !== strpos( $option_name, 'wp_hosting_benchmark_temp_' ) ) {
+			return false;
+		}
+
 		$result = $wpdb->insert(
 			$wpdb->options,
 			array(
@@ -296,6 +300,10 @@ class Storage {
 	public function delete_temporary_record( $option_name ) {
 		global $wpdb;
 
+		if ( ! is_string( $option_name ) || 0 !== strpos( $option_name, 'wp_hosting_benchmark_temp_' ) ) {
+			return false;
+		}
+
 		$result = $wpdb->delete(
 			$wpdb->options,
 			array(
@@ -315,6 +323,11 @@ class Storage {
 	 */
 	public function cleanup_temporary_records( $prefix = 'wp_hosting_benchmark_temp_' ) {
 		global $wpdb;
+
+		// Never allow an empty or unrelated prefix to target site settings.
+		if ( ! is_string( $prefix ) || 0 !== strpos( $prefix, 'wp_hosting_benchmark_temp_' ) ) {
+			return;
+		}
 
 		$pattern = $wpdb->esc_like( $prefix ) . '%';
 		$result  = $wpdb->query(
