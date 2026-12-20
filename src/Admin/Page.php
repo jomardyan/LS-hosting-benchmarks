@@ -108,7 +108,8 @@ class Page {
 	 * @return void
 	 */
 	public function handle_run() {
-		$this->authorize_action( 'wp_hosting_benchmark_run' );
+		$this->require_capability();
+		check_admin_referer( 'wp_hosting_benchmark_run' );
 
 		try {
 			$intensity = isset( $_POST['intensity'] ) ? sanitize_key( wp_unslash( $_POST['intensity'] ) ) : 'standard';
@@ -136,7 +137,8 @@ class Page {
 	 * @return void
 	 */
 	public function handle_clear_history() {
-		$this->authorize_action( 'wp_hosting_benchmark_clear_history' );
+		$this->require_capability();
+		check_admin_referer( 'wp_hosting_benchmark_clear_history' );
 
 		try {
 			$this->storage->clear_history();
@@ -162,9 +164,7 @@ class Page {
 	 * @return void
 	 */
 	public function handle_delete_run() {
-		if ( ! current_user_can( self::CAPABILITY ) ) {
-			wp_die( esc_html__( 'You do not have permission to perform this action.', 'wp-hosting-benchmark' ) );
-		}
+		$this->require_capability();
 
 		$run_id              = isset( $_POST['benchmark_id'] ) ? sanitize_text_field( wp_unslash( $_POST['benchmark_id'] ) ) : '';
 		$redirect_benchmark = isset( $_POST['redirect_benchmark_id'] ) ? sanitize_text_field( wp_unslash( $_POST['redirect_benchmark_id'] ) ) : '';
@@ -247,17 +247,14 @@ class Page {
 	}
 
 	/**
-	 * Authorize a benchmark action.
+	 * Check access before verifying the action-specific nonce.
 	 *
-	 * @param string $action Nonce action.
 	 * @return void
 	 */
-	protected function authorize_action( $action ) {
+	protected function require_capability() {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
 			wp_die( esc_html__( 'You do not have permission to perform this action.', 'wp-hosting-benchmark' ) );
 		}
-
-		check_admin_referer( $action );
 	}
 
 	/**

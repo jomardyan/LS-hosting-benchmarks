@@ -11,7 +11,7 @@ Measure WordPress hosting performance, compare reports over time and export resu
 
 == Description ==
 
-LS Hosting Benchmarks runs short, shared-hosting-safe diagnostics for PHP, CPU, memory, database, autoloaded option footprint, filesystem, cache, real-world WordPress request paths, loopback latency, and WordPress bootstrap timing.
+LS Hosting Benchmarks runs short diagnostics for PHP, CPU, memory, database, autoloaded option footprint, filesystem, cache, real-world WordPress request paths, loopback latency, and WordPress bootstrap timing.
 
 Features include:
 
@@ -33,7 +33,7 @@ Features include:
 
 = Is this safe for shared hosting? =
 
-Yes. The benchmarks are intentionally short, non-destructive, and guarded against running too close to the PHP execution limit.
+Benchmarks consume CPU, memory, database and filesystem resources. Start with a low intensity outside peak hours, review your hosting provider’s limits and keep scheduling off until you have tested a manual run.
 
 = Does this expose public benchmark endpoints? =
 
@@ -42,6 +42,10 @@ No. Dashboard actions require `manage_options` and valid nonces.
 = Where is history stored? =
 
 History is stored in the `wp_hosting_benchmark_history` option.
+
+== Screenshots ==
+
+1. Low-intensity report with category scores, test coverage and a cache recommendation.
 
 == Changelog ==
 
@@ -79,11 +83,12 @@ History is stored in the `wp_hosting_benchmark_history` option.
 = 1.0.0 =
 
 * Initial release.
+
 == Privacy and external services ==
 
 Benchmark results and environment information are stored in site options and included in administrator-requested exports. Loopback tests contact this site only. There is no external benchmark collection or analytics service. Do not publish exported server/environment details without reviewing them.
 
 == Source code ==
 
-Human-readable source and build inputs: https://github.com/jomardyan/LS-hosting-benchmarks
+Readable PHP and browser assets are included in this package.
 See BUILD.md in the repository for the directory edition build instructions.

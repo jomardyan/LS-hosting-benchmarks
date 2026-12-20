@@ -123,7 +123,6 @@ class Plugin {
 	 * @return void
 	 */
 	public function run() {
-		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 		add_action( 'admin_init', array( $this, 'maybe_upgrade' ) );
 		add_action( 'admin_post_wp_hosting_benchmark_bootstrap_probe', array( $this, 'handle_bootstrap_probe' ) );
 
@@ -169,15 +168,6 @@ class Plugin {
 		} catch ( \Throwable $throwable ) {
 			$this->report_background_error( $throwable );
 		}
-	}
-
-	/**
-	 * Load translation files.
-	 *
-	 * @return void
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain( 'wp-hosting-benchmark', false, dirname( plugin_basename( WP_HOSTING_BENCHMARK_FILE ) ) . '/languages' );
 	}
 
 	/**
@@ -262,9 +252,7 @@ class Plugin {
 			$storage->cleanup_temporary_records();
 			Cron::clear_all_events();
 		} catch ( \Throwable $throwable ) {
-			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				error_log( 'LS Hosting Benchmarks deactivation cleanup failed: ' . sanitize_text_field( $throwable->getMessage() ) );
-			}
+			do_action( 'wp_hosting_benchmark_error', 'deactivation', $throwable );
 		}
 	}
 
@@ -286,8 +274,6 @@ class Plugin {
 			);
 		}
 
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'LS Hosting Benchmarks background error: ' . sanitize_text_field( $throwable->getMessage() ) );
-		}
+		do_action( 'wp_hosting_benchmark_error', 'background', $throwable );
 	}
 }
