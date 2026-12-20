@@ -75,7 +75,7 @@ class Compare_Page {
 
 		$history = $this->storage->get_history( 200 );
 
-		echo '<div class="wrap rsa-suite">';
+		echo '<div class="wrap rsa-suite wp-hosting-benchmark-compare">';
 		echo '<h1>' . esc_html__( 'Compare benchmark runs', 'wp-hosting-benchmark' ) . '</h1>';
 
 		if ( count( $history ) < 2 ) {
@@ -89,7 +89,7 @@ class Compare_Page {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selectors; comparison data is not state-changing.
 		$run_b_id = isset( $_GET['run_b'] ) ? sanitize_text_field( wp_unslash( $_GET['run_b'] ) ) : ( isset( $history[1]['id'] ) ? $history[1]['id'] : '' );
 
-		echo '<form method="get" action="">';
+		echo '<form method="get">';
 		echo '<input type="hidden" name="page" value="' . esc_attr( self::PAGE_SLUG ) . '" />';
 		echo '<p>';
 		echo '<label>' . esc_html__( 'Run A', 'wp-hosting-benchmark' ) . ' ';
@@ -155,12 +155,13 @@ class Compare_Page {
 	 * @return void
 	 */
 	protected function render_summary_table( array $run_a, array $run_b ) {
-		echo '<h2>' . esc_html__( 'Summary', 'wp-hosting-benchmark' ) . '</h2>';
+		echo '<h2 id="wp-hosting-benchmark-summary">' . esc_html__( 'Summary', 'wp-hosting-benchmark' ) . '</h2>';
+		echo '<div class="rsa-scroll" role="region" aria-labelledby="wp-hosting-benchmark-summary" tabindex="0">';
 		echo '<table class="widefat striped"><thead><tr>';
-		echo '<th>' . esc_html__( 'Metric', 'wp-hosting-benchmark' ) . '</th>';
-		echo '<th>' . esc_html__( 'Run A', 'wp-hosting-benchmark' ) . '</th>';
-		echo '<th>' . esc_html__( 'Run B', 'wp-hosting-benchmark' ) . '</th>';
-		echo '<th>' . esc_html__( 'Difference (B − A)', 'wp-hosting-benchmark' ) . '</th>';
+		echo '<th scope="col">' . esc_html__( 'Metric', 'wp-hosting-benchmark' ) . '</th>';
+		echo '<th scope="col">' . esc_html__( 'Run A', 'wp-hosting-benchmark' ) . '</th>';
+		echo '<th scope="col">' . esc_html__( 'Run B', 'wp-hosting-benchmark' ) . '</th>';
+		echo '<th scope="col">' . esc_html__( 'Difference (B − A)', 'wp-hosting-benchmark' ) . '</th>';
 		echo '</tr></thead><tbody>';
 
 		$rows = array(
@@ -185,7 +186,7 @@ class Compare_Page {
 			echo '</tr>';
 		}
 
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 	}
 
 	/**
@@ -210,13 +211,14 @@ class Compare_Page {
 			}
 		}
 
-		echo '<h2>' . esc_html__( 'Per-test results', 'wp-hosting-benchmark' ) . '</h2>';
+		echo '<h2 id="wp-hosting-benchmark-tests">' . esc_html__( 'Per-test results', 'wp-hosting-benchmark' ) . '</h2>';
+		echo '<div class="rsa-scroll" role="region" aria-labelledby="wp-hosting-benchmark-tests" tabindex="0">';
 		echo '<table class="widefat striped"><thead><tr>';
-		echo '<th>' . esc_html__( 'Test', 'wp-hosting-benchmark' ) . '</th>';
-		echo '<th>' . esc_html__( 'Run A status', 'wp-hosting-benchmark' ) . '</th>';
-		echo '<th>' . esc_html__( 'Run A value', 'wp-hosting-benchmark' ) . '</th>';
-		echo '<th>' . esc_html__( 'Run B status', 'wp-hosting-benchmark' ) . '</th>';
-		echo '<th>' . esc_html__( 'Run B value', 'wp-hosting-benchmark' ) . '</th>';
+		echo '<th scope="col">' . esc_html__( 'Test', 'wp-hosting-benchmark' ) . '</th>';
+		echo '<th scope="col">' . esc_html__( 'Run A status', 'wp-hosting-benchmark' ) . '</th>';
+		echo '<th scope="col">' . esc_html__( 'Run A value', 'wp-hosting-benchmark' ) . '</th>';
+		echo '<th scope="col">' . esc_html__( 'Run B status', 'wp-hosting-benchmark' ) . '</th>';
+		echo '<th scope="col">' . esc_html__( 'Run B value', 'wp-hosting-benchmark' ) . '</th>';
 		echo '</tr></thead><tbody>';
 
 		foreach ( $by_slug as $slug => $pair ) {
@@ -225,7 +227,7 @@ class Compare_Page {
 			$label = $a && isset( $a['label'] ) ? $a['label'] : ( $b && isset( $b['label'] ) ? $b['label'] : $slug );
 
 			echo '<tr>';
-			echo '<td>' . esc_html( $label ) . '</td>';
+			echo '<th scope="row">' . esc_html( $label ) . '</th>';
 			echo '<td>' . esc_html( $a ? (string) $a['status'] : '—' ) . '</td>';
 			echo '<td>' . esc_html( $this->format_value( $a ) ) . '</td>';
 			echo '<td>' . esc_html( $b ? (string) $b['status'] : '—' ) . '</td>';
@@ -233,7 +235,7 @@ class Compare_Page {
 			echo '</tr>';
 		}
 
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 	}
 
 	/**

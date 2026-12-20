@@ -69,6 +69,9 @@ class Page {
 		);
 		if ( in_array( $hook, $screens, true ) ) {
 			wp_enqueue_style( 'wp-hosting-benchmark-raisingstars', WP_HOSTING_BENCHMARK_URL . 'src/Admin/raisingstars-admin.css', array(), '1.1.0' );
+			if ( 'hosting-benchmark_page_' . Compare_Page::PAGE_SLUG === $hook ) {
+				wp_enqueue_style( 'wp-hosting-benchmark-compare', WP_HOSTING_BENCHMARK_URL . 'src/Admin/compare.css', array( 'wp-hosting-benchmark-raisingstars' ), WP_HOSTING_BENCHMARK_VERSION );
+			}
 		}
 	}
 

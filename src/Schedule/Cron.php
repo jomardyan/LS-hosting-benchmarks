@@ -121,7 +121,7 @@ class Cron {
 			$this->runner->run_benchmark( $settings['default_intensity'] );
 		} catch ( \Throwable $throwable ) {
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- WP_DEBUG only. Scheduled tasks have no interactive admin screen for reporting failures.
 				error_log( 'LS Hosting Benchmarks scheduled run failed: ' . sanitize_text_field( $throwable->getMessage() ) );
 			}
 		} finally {

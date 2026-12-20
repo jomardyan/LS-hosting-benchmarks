@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T12:31:39+00:00\n"
+"POT-Creation-Date: 2026-12-20T12:43:50+00:00\n"
 "Project-Id-Version: LS Hosting Benchmarks 1.1.2\n"
 "Report-Msgid-Bugs-To: https://github.com/jomardyan/LS-hosting-benchmarks/issues\n"
 "X-Domain: wp-hosting-benchmark\n"
@@ -16,9 +16,9 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-hosting-benchmark.php:4
-#: src/Admin/Page.php:82
-#: src/Admin/Page.php:83
-#: src/Admin/Page.php:216
+#: src/Admin/Page.php:85
+#: src/Admin/Page.php:86
+#: src/Admin/Page.php:219
 msgid "LS Hosting Benchmarks"
 msgstr ""
 
@@ -38,12 +38,12 @@ msgid "Compare benchmark runs"
 msgstr ""
 
 #: src/Admin/Compare_Page.php:59
-#: src/Admin/Page.php:817
+#: src/Admin/Page.php:820
 msgid "Compare runs"
 msgstr ""
 
 #: src/Admin/Compare_Page.php:73
-#: src/Admin/Page.php:203
+#: src/Admin/Page.php:206
 #: src/Admin/Settings_Page.php:112
 msgid "You do not have permission to access this page."
 msgstr ""
@@ -53,12 +53,12 @@ msgid "You need at least two stored benchmark runs to use the comparison view."
 msgstr ""
 
 #: src/Admin/Compare_Page.php:95
-#: src/Admin/Compare_Page.php:161
+#: src/Admin/Compare_Page.php:162
 msgid "Run A"
 msgstr ""
 
 #: src/Admin/Compare_Page.php:98
-#: src/Admin/Compare_Page.php:162
+#: src/Admin/Compare_Page.php:163
 msgid "Run B"
 msgstr ""
 
@@ -84,223 +84,223 @@ msgstr ""
 msgid "Summary"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:160
+#: src/Admin/Compare_Page.php:161
 msgid "Metric"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:163
+#: src/Admin/Compare_Page.php:164
 msgid "Difference (B − A)"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:167
+#: src/Admin/Compare_Page.php:168
 msgid "Recorded at"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:168
-#: src/Admin/Page.php:483
-#: src/Admin/Page.php:573
-#: src/Admin/Page.php:831
+#: src/Admin/Compare_Page.php:169
+#: src/Admin/Page.php:486
+#: src/Admin/Page.php:576
+#: src/Admin/Page.php:834
 msgid "Intensity"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:169
-#: src/Admin/Page.php:563
+#: src/Admin/Compare_Page.php:170
+#: src/Admin/Page.php:566
 msgid "Overall score"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:170
+#: src/Admin/Compare_Page.php:171
 msgid "Confidence (%)"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:171
+#: src/Admin/Compare_Page.php:172
 msgid "Total runtime (ms)"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:213
+#: src/Admin/Compare_Page.php:214
 msgid "Per-test results"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:215
-#: src/Admin/Page.php:788
-#: src/Admin/Page.php:792
+#: src/Admin/Compare_Page.php:217
+#: src/Admin/Page.php:791
+#: src/Admin/Page.php:795
 msgid "Test"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:216
+#: src/Admin/Compare_Page.php:218
 msgid "Run A status"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:217
+#: src/Admin/Compare_Page.php:219
 msgid "Run A value"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:218
+#: src/Admin/Compare_Page.php:220
 msgid "Run B status"
 msgstr ""
 
-#: src/Admin/Compare_Page.php:219
+#: src/Admin/Compare_Page.php:221
 msgid "Run B value"
 msgstr ""
 
-#: src/Admin/Page.php:97
+#: src/Admin/Page.php:100
 msgid "LS Hosting Benchmarks Dashboard"
 msgstr ""
 
-#: src/Admin/Page.php:98
+#: src/Admin/Page.php:101
 msgid "Dashboard"
 msgstr ""
 
-#: src/Admin/Page.php:127
+#: src/Admin/Page.php:130
 msgid "The benchmark run could not be completed."
 msgstr ""
 
-#: src/Admin/Page.php:154
+#: src/Admin/Page.php:157
 msgid "The benchmark history could not be cleared."
 msgstr ""
 
-#: src/Admin/Page.php:176
+#: src/Admin/Page.php:179
 msgid "The selected benchmark run could not be found."
 msgstr ""
 
-#: src/Admin/Page.php:189
+#: src/Admin/Page.php:192
 msgid "The benchmark run could not be deleted."
 msgstr ""
 
-#: src/Admin/Page.php:217
+#: src/Admin/Page.php:220
 msgid "Run short, hosting-safe benchmarks from the admin area, review real-world WordPress performance signals, and translate the results into a clear hosting verdict."
 msgstr ""
 
-#: src/Admin/Page.php:222
+#: src/Admin/Page.php:225
 msgid "Selected report:"
 msgstr ""
 
 #. translators: 1: formatted value for %1$s, 2: formatted value for %2$s, 3: formatted value for %3$s. Message: Score %1$s, confidence %2$s%%, recorded %3$s.
-#: src/Admin/Page.php:225
+#: src/Admin/Page.php:228
 #, php-format
 msgid "Score %1$s, confidence %2$s%%, recorded %3$s."
 msgstr ""
 
-#: src/Admin/Page.php:228
+#: src/Admin/Page.php:231
 msgid "Run a benchmark to generate a live hosting verdict."
 msgstr ""
 
-#: src/Admin/Page.php:256
+#: src/Admin/Page.php:259
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: src/Admin/Page.php:274
+#: src/Admin/Page.php:277
 msgid "The selected benchmark run could not be found. Showing the latest available report instead."
 msgstr ""
 
-#: src/Admin/Page.php:287
+#: src/Admin/Page.php:290
 msgid "Benchmark run completed."
 msgstr ""
 
-#: src/Admin/Page.php:289
+#: src/Admin/Page.php:292
 msgid "Benchmark run deleted."
 msgstr ""
 
-#: src/Admin/Page.php:291
+#: src/Admin/Page.php:294
 msgid "Benchmark history cleared."
 msgstr ""
 
-#: src/Admin/Page.php:371
+#: src/Admin/Page.php:374
 msgid "High intensity runs more iterations. It remains shared-hosting safe, but it should only be used when you can tolerate a slightly longer admin request."
 msgstr ""
 
-#: src/Admin/Page.php:372
+#: src/Admin/Page.php:375
 msgid "Delete this benchmark run? This cannot be undone."
 msgstr ""
 
-#: src/Admin/Page.php:373
+#: src/Admin/Page.php:376
 msgid "This clears all stored benchmark history. Continue?"
 msgstr ""
 
-#: src/Admin/Page.php:374
+#: src/Admin/Page.php:377
 msgid "Running..."
 msgstr ""
 
-#: src/Admin/Page.php:375
+#: src/Admin/Page.php:378
 msgid "Deleting..."
 msgstr ""
 
-#: src/Admin/Page.php:376
+#: src/Admin/Page.php:379
 msgid "Clearing..."
 msgstr ""
 
-#: src/Admin/Page.php:477
-#: src/Admin/Page.php:497
+#: src/Admin/Page.php:480
+#: src/Admin/Page.php:500
 msgid "Run benchmark"
 msgstr ""
 
-#: src/Admin/Page.php:479
+#: src/Admin/Page.php:482
 msgid "Use Low for a quick health check, Standard for routine benchmarking, and High when you want a denser sample and can spare a slightly longer admin request."
 msgstr ""
 
-#: src/Admin/Page.php:503
+#: src/Admin/Page.php:506
 msgid "Export or reset"
 msgstr ""
 
-#: src/Admin/Page.php:505
+#: src/Admin/Page.php:508
 msgid "Export the currently selected report as JSON or CSV, or clear stored history if you want to start a fresh measurement series."
 msgstr ""
 
 #. translators: 1: formatted value for %s. Message: Selected run: %s
-#: src/Admin/Page.php:509
+#: src/Admin/Page.php:512
 #, php-format
 msgid "Selected run: %s"
 msgstr ""
 
-#: src/Admin/Page.php:511
+#: src/Admin/Page.php:514
 msgid "Export JSON"
 msgstr ""
 
-#: src/Admin/Page.php:512
+#: src/Admin/Page.php:515
 msgid "Export CSV"
 msgstr ""
 
-#: src/Admin/Page.php:515
+#: src/Admin/Page.php:518
 msgid "Run a benchmark to enable JSON or CSV export."
 msgstr ""
 
-#: src/Admin/Page.php:521
+#: src/Admin/Page.php:524
 msgid "Clear all history"
 msgstr ""
 
-#: src/Admin/Page.php:536
+#: src/Admin/Page.php:539
 msgid "Performance snapshot"
 msgstr ""
 
-#: src/Admin/Page.php:537
+#: src/Admin/Page.php:540
 msgid "Benchmark summary"
 msgstr ""
 
-#: src/Admin/Page.php:538
+#: src/Admin/Page.php:541
 msgid "This report converts raw benchmark data into a quick verdict you can share with a site owner, hosting provider, or developer without digging through every row first."
 msgstr ""
 
-#: src/Admin/Page.php:544
+#: src/Admin/Page.php:547
 msgid "No benchmarks have been recorded yet."
 msgstr ""
 
-#: src/Admin/Page.php:568
+#: src/Admin/Page.php:571
 msgid "Final verdict"
 msgstr ""
 
-#: src/Admin/Page.php:572
-#: src/Admin/Page.php:831
+#: src/Admin/Page.php:575
+#: src/Admin/Page.php:834
 msgid "Confidence"
 msgstr ""
 
-#: src/Admin/Page.php:573
+#: src/Admin/Page.php:576
 msgid "Benchmark profile used for this run"
 msgstr ""
 
-#: src/Admin/Page.php:574
+#: src/Admin/Page.php:577
 msgid "Total runtime"
 msgstr ""
 
-#: src/Admin/Page.php:574
+#: src/Admin/Page.php:577
 #: src/Benchmark/Runner.php:719
 #: src/Benchmark/Runner.php:798
 #: src/Benchmark/Runner.php:853
@@ -308,512 +308,512 @@ msgstr ""
 msgid "ms"
 msgstr ""
 
-#: src/Admin/Page.php:574
+#: src/Admin/Page.php:577
 msgid "Total request time spent on the benchmark"
 msgstr ""
 
-#: src/Admin/Page.php:575
+#: src/Admin/Page.php:578
 msgid "Runtime impact"
 msgstr ""
 
-#: src/Admin/Page.php:575
-#: src/Admin/Page.php:602
-#: src/Admin/Page.php:797
-#: src/Admin/Page.php:878
+#: src/Admin/Page.php:578
+#: src/Admin/Page.php:605
+#: src/Admin/Page.php:800
+#: src/Admin/Page.php:881
 msgid "N/A"
 msgstr ""
 
 #. translators: %d: runtime percentage in the overall score.
-#: src/Admin/Page.php:575
+#: src/Admin/Page.php:578
 #, php-format
 msgid "End-to-end runtime contributes %d%% of the overall score"
 msgstr ""
 
 #. translators: %d: runtime percentage in the overall score.
-#: src/Admin/Page.php:576
+#: src/Admin/Page.php:579
 msgid "Watch area"
 msgstr ""
 
-#: src/Admin/Page.php:576
+#: src/Admin/Page.php:579
 msgid "Balanced"
 msgstr ""
 
 #. translators: %d: lowest measured category score out of 100.
-#: src/Admin/Page.php:576
+#: src/Admin/Page.php:579
 #, php-format
 msgid "Lowest measured category at %d/100"
 msgstr ""
 
 #. translators: %d: lowest measured category score out of 100.
-#: src/Admin/Page.php:576
+#: src/Admin/Page.php:579
 msgid "No weak measured category detected"
 msgstr ""
 
 #. translators: 1: formatted value for %d. Message: %d successful
-#: src/Admin/Page.php:580
+#: src/Admin/Page.php:583
 #, php-format
 msgid "%d successful"
 msgstr ""
 
 #. translators: 1: formatted value for %d. Message: %d failed
-#: src/Admin/Page.php:582
+#: src/Admin/Page.php:585
 #, php-format
 msgid "%d failed"
 msgstr ""
 
 #. translators: 1: formatted value for %d. Message: %d unavailable
-#: src/Admin/Page.php:584
+#: src/Admin/Page.php:587
 #, php-format
 msgid "%d unavailable"
 msgstr ""
 
 #. translators: 1: formatted value for %s. Message: Recorded %s
-#: src/Admin/Page.php:586
+#: src/Admin/Page.php:589
 #, php-format
 msgid "Recorded %s"
 msgstr ""
 
-#: src/Admin/Page.php:591
+#: src/Admin/Page.php:594
 msgid "Category performance"
 msgstr ""
 
-#: src/Admin/Page.php:594
+#: src/Admin/Page.php:597
 msgid "Category scores are unavailable for this run."
 msgstr ""
 
 #. translators: 1: formatted value for %d. Message: %d measured tests in this category
-#: src/Admin/Page.php:605
+#: src/Admin/Page.php:608
 #, php-format
 msgid "%d measured tests in this category"
 msgstr ""
 
 #. translators: 1: formatted value for %1$d, 2: formatted value for %2$d, 3: formatted value for %3$d. Message: Category scores form %1$d%% of the overall score (base score: %2$d/100). Total runtime contributes the remaining %3$d%%, so very slow end-to-end runs are penalized even when individual tests look strong.
-#: src/Admin/Page.php:612
+#: src/Admin/Page.php:615
 #, php-format
 msgid "Category scores form %1$d%% of the overall score (base score: %2$d/100). Total runtime contributes the remaining %3$d%%, so very slow end-to-end runs are penalized even when individual tests look strong."
 msgstr ""
 
-#: src/Admin/Page.php:615
+#: src/Admin/Page.php:618
 msgid "Recommendations"
 msgstr ""
 
-#: src/Admin/Page.php:635
+#: src/Admin/Page.php:638
 msgid "Reading the results"
 msgstr ""
 
-#: src/Admin/Page.php:636
+#: src/Admin/Page.php:639
 msgid "How to interpret this report"
 msgstr ""
 
-#: src/Admin/Page.php:637
+#: src/Admin/Page.php:640
 msgid "Use this guide to explain what the benchmark means to a site owner or to decide where to optimize first."
 msgstr ""
 
 #. translators: 1: formatted value for %1$s, 2: formatted value for %2$s. Message: Current reading: %1$s overall with %2$s confidence. Overall now blends category quality with total runtime impact.
-#: src/Admin/Page.php:644
+#: src/Admin/Page.php:647
 #, php-format
 msgid "Current reading: %1$s overall with %2$s confidence. Overall now blends category quality with total runtime impact."
 msgstr ""
 
-#: src/Admin/Page.php:651
+#: src/Admin/Page.php:654
 msgid "Run the benchmark once, then use the guide below to understand what the numbers mean."
 msgstr ""
 
-#: src/Admin/Page.php:657
+#: src/Admin/Page.php:660
 msgid "Score guide"
 msgstr ""
 
-#: src/Admin/Page.php:659
+#: src/Admin/Page.php:662
 msgid "Excellent headroom for most WordPress workloads."
 msgstr ""
 
-#: src/Admin/Page.php:660
+#: src/Admin/Page.php:663
 msgid "Good performance for most production sites, with only targeted tuning likely needed."
 msgstr ""
 
-#: src/Admin/Page.php:661
+#: src/Admin/Page.php:664
 msgid "Fair performance. The site is usable, but optimization work is likely worthwhile."
 msgstr ""
 
-#: src/Admin/Page.php:662
+#: src/Admin/Page.php:665
 msgid "Needs attention. Investigate slow database work, missing cache coverage, filesystem latency, or loopback restrictions."
 msgstr ""
 
-#: src/Admin/Page.php:667
+#: src/Admin/Page.php:670
 msgid "Confidence guide"
 msgstr ""
 
-#: src/Admin/Page.php:669
+#: src/Admin/Page.php:672
 msgid "Most planned tests completed, so the score is a reliable summary of the host."
 msgstr ""
 
-#: src/Admin/Page.php:670
+#: src/Admin/Page.php:673
 msgid "Some tests were limited, skipped, or unavailable. Use the score with context."
 msgstr ""
 
-#: src/Admin/Page.php:671
+#: src/Admin/Page.php:674
 msgid "Too many tests were blocked or failed. Treat the score as directional rather than final."
 msgstr ""
 
-#: src/Admin/Page.php:676
+#: src/Admin/Page.php:679
 msgid "Detailed table guide"
 msgstr ""
 
-#: src/Admin/Page.php:678
+#: src/Admin/Page.php:681
 msgid "Success means the test completed. Failed means the test ran into a real problem. Unavailable usually means the host blocked or could not support that test."
 msgstr ""
 
-#: src/Admin/Page.php:679
+#: src/Admin/Page.php:682
 msgid "Lower duration is better for time-based tests. Higher ops/sec is better for throughput-based tests."
 msgstr ""
 
-#: src/Admin/Page.php:680
+#: src/Admin/Page.php:683
 msgid "Raw metric is the original measured value before the plugin converts it into a 0-100 score."
 msgstr ""
 
-#: src/Admin/Page.php:685
+#: src/Admin/Page.php:688
 msgid "Best way to compare runs"
 msgstr ""
 
-#: src/Admin/Page.php:687
+#: src/Admin/Page.php:690
 msgid "Compare runs taken at the same intensity level. Standard and high-intensity results are not meant to be mixed directly."
 msgstr ""
 
-#: src/Admin/Page.php:688
+#: src/Admin/Page.php:691
 msgid "Use recommendations and weak category scores to decide what to tune first."
 msgstr ""
 
-#: src/Admin/Page.php:689
+#: src/Admin/Page.php:692
 msgid "Re-run the benchmark after host, cache, database, theme, or plugin changes to see whether performance improved or regressed."
 msgstr ""
 
-#: src/Admin/Page.php:707
+#: src/Admin/Page.php:710
 msgid "PHP version"
 msgstr ""
 
-#: src/Admin/Page.php:712
+#: src/Admin/Page.php:715
 msgid "WordPress version"
 msgstr ""
 
-#: src/Admin/Page.php:717
+#: src/Admin/Page.php:720
 msgid "Database version"
 msgstr ""
 
-#: src/Admin/Page.php:722
+#: src/Admin/Page.php:725
 msgid "Active object cache status"
 msgstr ""
 
-#: src/Admin/Page.php:727
+#: src/Admin/Page.php:730
 msgid "Memory limit"
 msgstr ""
 
-#: src/Admin/Page.php:732
+#: src/Admin/Page.php:735
 msgid "Max execution time"
 msgstr ""
 
-#: src/Admin/Page.php:737
+#: src/Admin/Page.php:740
 msgid "Server software"
 msgstr ""
 
-#: src/Admin/Page.php:745
+#: src/Admin/Page.php:748
 msgid "Environment context"
 msgstr ""
 
-#: src/Admin/Page.php:746
+#: src/Admin/Page.php:749
 msgid "Environment details"
 msgstr ""
 
-#: src/Admin/Page.php:747
+#: src/Admin/Page.php:750
 msgid "These values describe the runtime environment that produced the selected benchmark report."
 msgstr ""
 
-#: src/Admin/Page.php:769
+#: src/Admin/Page.php:772
 msgid "Deep dive"
 msgstr ""
 
-#: src/Admin/Page.php:770
+#: src/Admin/Page.php:773
 msgid "Detailed result table"
 msgstr ""
 
-#: src/Admin/Page.php:771
+#: src/Admin/Page.php:774
 msgid "Use this table when you want to inspect the exact benchmark rows behind the verdict, including raw metrics and failure messages."
 msgstr ""
 
-#: src/Admin/Page.php:776
+#: src/Admin/Page.php:779
 msgid "Detailed results will appear after the first benchmark run."
 msgstr ""
 
-#: src/Admin/Page.php:780
+#: src/Admin/Page.php:783
 msgid "Read each row as one benchmark. Compare like-for-like tests, use duration and ops/sec together, and treat the message column as the first place to look when a result is failed or unavailable."
 msgstr ""
 
-#: src/Admin/Page.php:783
+#: src/Admin/Page.php:786
 msgid "No detailed result rows are available for this run."
 msgstr ""
 
-#: src/Admin/Page.php:788
-#: src/Admin/Page.php:793
+#: src/Admin/Page.php:791
+#: src/Admin/Page.php:796
 msgid "Category"
 msgstr ""
 
-#: src/Admin/Page.php:788
-#: src/Admin/Page.php:794
+#: src/Admin/Page.php:791
+#: src/Admin/Page.php:797
 msgid "Status"
 msgstr ""
 
-#: src/Admin/Page.php:788
-#: src/Admin/Page.php:795
+#: src/Admin/Page.php:791
+#: src/Admin/Page.php:798
 msgid "Duration (ms)"
 msgstr ""
 
-#: src/Admin/Page.php:788
-#: src/Admin/Page.php:796
+#: src/Admin/Page.php:791
+#: src/Admin/Page.php:799
 msgid "Operations"
 msgstr ""
 
-#: src/Admin/Page.php:788
-#: src/Admin/Page.php:797
+#: src/Admin/Page.php:791
+#: src/Admin/Page.php:800
 msgid "Ops/sec"
 msgstr ""
 
-#: src/Admin/Page.php:788
-#: src/Admin/Page.php:798
+#: src/Admin/Page.php:791
+#: src/Admin/Page.php:801
 msgid "Raw metric"
 msgstr ""
 
-#: src/Admin/Page.php:788
-#: src/Admin/Page.php:799
+#: src/Admin/Page.php:791
+#: src/Admin/Page.php:802
 msgid "Message"
 msgstr ""
 
-#: src/Admin/Page.php:799
+#: src/Admin/Page.php:802
 msgid "Completed successfully."
 msgstr ""
 
-#: src/Admin/Page.php:818
+#: src/Admin/Page.php:821
 msgid "Benchmark history"
 msgstr ""
 
-#: src/Admin/Page.php:819
+#: src/Admin/Page.php:822
 msgid "Use history to compare hosting changes over time. Select a run to refresh the verdict, summary, and detailed results for that measurement."
 msgstr ""
 
-#: src/Admin/Page.php:824
+#: src/Admin/Page.php:827
 msgid "No history is stored yet. Run a benchmark to start comparing results over time."
 msgstr ""
 
-#: src/Admin/Page.php:831
+#: src/Admin/Page.php:834
 msgid "Date"
 msgstr ""
 
-#: src/Admin/Page.php:831
+#: src/Admin/Page.php:834
 msgid "Score"
 msgstr ""
 
-#: src/Admin/Page.php:831
+#: src/Admin/Page.php:834
 msgid "Results"
 msgstr ""
 
-#: src/Admin/Page.php:831
+#: src/Admin/Page.php:834
 msgid "Actions"
 msgstr ""
 
-#: src/Admin/Page.php:838
+#: src/Admin/Page.php:841
 msgid "Current selected report: "
 msgstr ""
 
 #. translators: 1: formatted value for %1$d, 2: formatted value for %2$d, 3: formatted value for %3$d. Message: %1$d success, %2$d failed, %3$d unavailable
-#: src/Admin/Page.php:843
+#: src/Admin/Page.php:846
 #, php-format
 msgid "%1$d success, %2$d failed, %3$d unavailable"
 msgstr ""
 
 #. translators: 1: formatted value for %s. Message: View benchmark from %s
-#: src/Admin/Page.php:846
+#: src/Admin/Page.php:849
 #, php-format
 msgid "View benchmark from %s"
 msgstr ""
 
-#: src/Admin/Page.php:846
+#: src/Admin/Page.php:849
 msgid "View"
 msgstr ""
 
 #. translators: 1: formatted value for %s. Message: Export benchmark from %s as JSON
-#: src/Admin/Page.php:848
+#: src/Admin/Page.php:851
 #, php-format
 msgid "Export benchmark from %s as JSON"
 msgstr ""
 
-#: src/Admin/Page.php:848
+#: src/Admin/Page.php:851
 msgid "JSON"
 msgstr ""
 
 #. translators: 1: formatted value for %s. Message: Export benchmark from %s as CSV
-#: src/Admin/Page.php:850
+#: src/Admin/Page.php:853
 #, php-format
 msgid "Export benchmark from %s as CSV"
 msgstr ""
 
-#: src/Admin/Page.php:850
+#: src/Admin/Page.php:853
 msgid "CSV"
 msgstr ""
 
 #. translators: 1: formatted value for %s. Message: Delete benchmark from %s
-#: src/Admin/Page.php:861
+#: src/Admin/Page.php:864
 #, php-format
 msgid "Delete benchmark from %s"
 msgstr ""
 
-#: src/Admin/Page.php:861
+#: src/Admin/Page.php:864
 msgid "Delete"
 msgstr ""
 
 #. translators: 1: metric label, 2: metric value
-#: src/Admin/Page.php:887
+#: src/Admin/Page.php:890
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: metric label, 2: metric value, 3: metric unit
-#: src/Admin/Page.php:895
+#: src/Admin/Page.php:898
 #, php-format
 msgid "%1$s: %2$s %3$s"
 msgstr ""
 
-#: src/Admin/Page.php:911
+#: src/Admin/Page.php:914
 msgid "Success"
 msgstr ""
 
-#: src/Admin/Page.php:912
+#: src/Admin/Page.php:915
 msgid "Failed"
 msgstr ""
 
-#: src/Admin/Page.php:913
-#: src/Admin/Page.php:968
+#: src/Admin/Page.php:916
+#: src/Admin/Page.php:971
 #: src/Benchmark/Runner.php:965
 msgid "Unavailable"
 msgstr ""
 
-#: src/Admin/Page.php:916
+#: src/Admin/Page.php:919
 msgid "Unknown"
 msgstr ""
 
-#: src/Admin/Page.php:932
+#: src/Admin/Page.php:935
 msgid "Unknown date"
 msgstr ""
 
-#: src/Admin/Page.php:956
+#: src/Admin/Page.php:959
 #: src/Benchmark/Runner.php:53
 msgid "Standard"
 msgstr ""
 
 #. translators: %s: number of seconds
-#: src/Admin/Page.php:976
+#: src/Admin/Page.php:979
 #, php-format
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Page.php:1050
+#: src/Admin/Page.php:1053
 msgid "Fast and ready for production"
 msgstr ""
 
-#: src/Admin/Page.php:1051
+#: src/Admin/Page.php:1054
 msgid "Core WordPress paths are performing strongly, and the host shows good headroom for normal editorial, plugin, and admin workloads."
 msgstr ""
 
-#: src/Admin/Page.php:1053
+#: src/Admin/Page.php:1056
 msgid "Strong day-to-day performance"
 msgstr ""
 
-#: src/Admin/Page.php:1054
+#: src/Admin/Page.php:1057
 msgid "The site should feel responsive for routine WordPress work, with only targeted tuning likely needed in the weaker areas."
 msgstr ""
 
-#: src/Admin/Page.php:1056
+#: src/Admin/Page.php:1059
 msgid "Usable with room to optimize"
 msgstr ""
 
-#: src/Admin/Page.php:1057
+#: src/Admin/Page.php:1060
 msgid "The host can run the site reliably, but heavier queries, cache misses, or plugin overhead may become noticeable during busy periods."
 msgstr ""
 
-#: src/Admin/Page.php:1059
+#: src/Admin/Page.php:1062
 msgid "Performance needs attention"
 msgstr ""
 
-#: src/Admin/Page.php:1060
+#: src/Admin/Page.php:1063
 msgid "The benchmark found enough friction that administrators or visitors may feel slowdowns during normal WordPress work."
 msgstr ""
 
 #. translators: 1: formatted value for %s. Message: Watch %s first when you optimize next.
-#: src/Admin/Page.php:1065
+#: src/Admin/Page.php:1068
 #, php-format
 msgid "Watch %s first when you optimize next."
 msgstr ""
 
-#: src/Admin/Page.php:1069
+#: src/Admin/Page.php:1072
 msgid "Coverage was partial, so treat this verdict as directional rather than absolute."
 msgstr ""
 
 #. translators: 1: formatted value for %d. Message: Overall benchmark score %d out of 100
-#: src/Admin/Page.php:1089
+#: src/Admin/Page.php:1092
 #, php-format
 msgid "Overall benchmark score %d out of 100"
 msgstr ""
 
-#: src/Admin/Page.php:1112
+#: src/Admin/Page.php:1115
 msgid "Excellent"
 msgstr ""
 
-#: src/Admin/Page.php:1116
+#: src/Admin/Page.php:1119
 msgid "Good"
 msgstr ""
 
-#: src/Admin/Page.php:1120
+#: src/Admin/Page.php:1123
 msgid "Fair"
 msgstr ""
 
-#: src/Admin/Page.php:1123
+#: src/Admin/Page.php:1126
 msgid "Needs attention"
 msgstr ""
 
-#: src/Admin/Page.php:1134
+#: src/Admin/Page.php:1137
 msgid "High reliability"
 msgstr ""
 
-#: src/Admin/Page.php:1138
+#: src/Admin/Page.php:1141
 msgid "Partial coverage"
 msgstr ""
 
-#: src/Admin/Page.php:1141
+#: src/Admin/Page.php:1144
 msgid "Directional only"
 msgstr ""
 
-#: src/Admin/Page.php:1188
+#: src/Admin/Page.php:1191
 msgid "no change"
 msgstr ""
 
 #. translators: %d: positive change in the score.
-#: src/Admin/Page.php:1188
+#: src/Admin/Page.php:1191
 #, php-format
 msgid "+%d points overall"
 msgstr ""
 
 #. translators: %d: positive change in the score.
-#: src/Admin/Page.php:1188
+#: src/Admin/Page.php:1191
 #, php-format
 msgid "%d points overall"
 msgstr ""
 
 #. translators: 1: formatted value for %1$d, 2: formatted value for %2$s. Message: Trend across %1$d runs: %2$s
-#: src/Admin/Page.php:1191
+#: src/Admin/Page.php:1194
 #, php-format
 msgid "Trend across %1$d runs: %2$s"
 msgstr ""
 
-#: src/Admin/Page.php:1192
+#: src/Admin/Page.php:1195
 msgid "Overall score trend"
 msgstr ""
 

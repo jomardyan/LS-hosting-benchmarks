@@ -87,6 +87,7 @@ The distribution includes readable PHP, browser code, styles and license notices
 == Changelog ==
 
 = 1.1.2 =
+* Keep comparison tables inside the screen and support keyboard scrolling on narrow displays.
 * Refresh release documentation and record verified WordPress/PHP compatibility, dependency checks and coverage limits.
 
 
