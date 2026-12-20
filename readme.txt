@@ -1,51 +1,88 @@
 === LS Hosting Benchmarks ===
+Contributors: jomardyan
+Tags: benchmark, hosting, performance, diagnostics, site health
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Tags: benchmark, performance, hosting, diagnostics, admin
 
-Measure WordPress hosting performance, compare reports over time and export results in JSON or CSV.
+Compare hosting performance before and after a site change. Run 13 local checks, review category scores and export reports as JSON or CSV.
 
 == Description ==
 
-LS Hosting Benchmarks runs short diagnostics for PHP, CPU, memory, database, autoloaded option footprint, filesystem, cache, real-world WordPress request paths, loopback latency, and WordPress bootstrap timing.
+Wondering whether a hosting move or a cache change helped your site? Record a baseline, make one change, then run the same checks again. Compare runs shows the difference between the two reports, including individual timings and the overall score.
 
-Features include:
+**What you can measure**
 
-* Administrator dashboard, WP-CLI commands and optional daily or weekly WP-Cron runs
-* Transparent 0-100 scoring with category scores
-* Real-world content query and REST API request coverage
-* Environment details and recommendations
-* Configurable history, side-by-side comparisons and Site Health integration
-* JSON and CSV exports
-* Uninstall cleanup
+* PHP execution, CPU work and memory performance.
+* Database reads, temporary writes and the size of autoloaded options.
+* File operations in the uploads directory, persistent object cache and transients.
+* WordPress content queries, the REST posts collection, homepage response time and authenticated WordPress startup.
+
+**How to use the results**
+
+The dashboard shows scores from 0 to 100, test coverage, category results and recommendations. Check the detailed table for skipped tests and failures. Compare runs at the same intensity under similar traffic. An unavailable test can affect coverage, and a single score cannot predict how many visitors your site can serve.
+
+* Choose Low, Standard or High intensity and select individual checks.
+* Keep up to 200 reports on the current site. The default is 50.
+* Run tests manually or enable a daily or weekly WP-Cron schedule.
+* See the latest score and loopback measurement in Tools → Site Health.
+* Export individual reports as JSON or CSV. WP-CLI also supports running, listing, exporting and deleting reports.
 
 == Installation ==
 
-1. Upload the installation ZIP under Plugins → Add New Plugin → Upload Plugin.
-2. Activate the plugin through the Plugins screen in WordPress.
-3. Open the **LS Hosting Benchmarks** admin page.
+1. Install and activate the plugin from the Plugins screen. On multisite, activate it separately on each site you want to test.
+2. Open **LS Hosting Benchmarks → Dashboard** as an administrator.
+3. Select **Low** and click **Run benchmark**. Review the results before scheduling tests or increasing the intensity.
+4. To compare two reports, repeat the run and open **Compare runs**.
+
+Only one edition of the plugin should be active on a site. Deactivate the private edition before activating the directory edition. Both use the same local settings and history.
 
 == Frequently Asked Questions ==
 
-= Is this safe for shared hosting? =
+= Can I use this on shared hosting? =
 
-Benchmarks consume CPU, memory, database and filesystem resources. Start with a low intensity outside peak hours, review your hosting provider’s limits and keep scheduling off until you have tested a manual run.
+Check the hosting provider's resource policy first. Tests use CPU, memory, database connections and file operations. Start with Low during a quiet period. Scheduling is off by default.
 
-= Does this expose public benchmark endpoints? =
+= Are WooCommerce, an account or a license key required? =
 
-No. Dashboard actions require `manage_options` and valid nonces.
+No. The checks run on the WordPress installation where the plugin is active. There is no paid feature gate or external benchmark account.
 
-= Where is history stored? =
+= Why are some tests unavailable? =
 
-History is stored in the `wp_hosting_benchmark_history` option.
+The persistent object cache test needs an active persistent cache. The filesystem test needs write access to uploads. HTTP checks require the server to reach its own site. The authenticated startup probe needs an administrator session and can be unavailable in WP-CLI or scheduled runs.
+
+= Who can run tests or download reports? =
+
+The admin screens and report downloads require the manage_options capability. Dashboard actions and downloads verify WordPress nonces. There is no public benchmark submission endpoint.
+
+= How do I use WP-CLI? =
+
+Run these commands from the WordPress directory with the plugin active.
+
+    wp hosting-benchmark run --intensity=low
+    wp hosting-benchmark list --limit=5
+    wp hosting-benchmark export > latest-report.json
+
+= What happens when I deactivate or uninstall? =
+
+Deactivation clears the schedule and keeps local settings and reports. Uninstall removes settings and history for the current site. Download any reports you want to keep first.
 
 == Screenshots ==
 
 1. Low-intensity report with category scores, test coverage and a cache recommendation.
+
+== Privacy and external services ==
+
+The plugin keeps results and environment details in the current site's database. Reports include server and software details and can include error messages. Review files before sharing them. History is stored in the non-autoloaded wp_hosting_benchmark_history option.
+
+HTTP checks request the site's configured homepage and REST posts endpoint. Those requests may follow site redirects. The administrator-only startup probe sends WordPress authentication cookies and a nonce to the site's admin endpoint with redirects disabled. The plugin has no external results service, tracking pixel or telemetry endpoint.
+
+== Source code ==
+
+The distribution includes readable PHP, browser code, styles and license notices. BUILD.txt describes how to build the directory package.
 
 == Changelog ==
 
@@ -83,12 +120,3 @@ History is stored in the `wp_hosting_benchmark_history` option.
 = 1.0.0 =
 
 * Initial release.
-
-== Privacy and external services ==
-
-Benchmark results and environment information are stored in site options and included in administrator-requested exports. Loopback tests contact this site only. There is no external benchmark collection or analytics service. Do not publish exported server/environment details without reviewing them.
-
-== Source code ==
-
-Readable PHP and browser assets are included in this package.
-See BUILD.md in the repository for the directory edition build instructions.

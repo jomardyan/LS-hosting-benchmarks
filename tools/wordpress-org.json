@@ -18,6 +18,23 @@
       "domain_rewrite": {
         "from": "wp-hosting-benchmark",
         "to": "lolisoft-hosting-benchmarks"
+      },
+      "exclude": [
+        "README.md"
+      ],
+      "replacements": {
+        "wp-hosting-benchmark.php": [
+          [
+            "Plugin Name: LS Hosting Benchmarks",
+            "Plugin Name: Lolisoft Hosting Benchmarks"
+          ]
+        ],
+        "readme.txt": [
+          [
+            "=== LS Hosting Benchmarks ===",
+            "=== Lolisoft Hosting Benchmarks ==="
+          ]
+        ]
       }
     }
   ],

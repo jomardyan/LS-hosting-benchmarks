@@ -1,22 +1,1355 @@
-# Copyright (C) 2026 Hayk Jomardyan
-# This file is distributed under the GPL-2.0-or-later license.
+# Copyright (C) 2026 Hayk Jomardyan - Lolisoft
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LS Hosting Benchmarks 1.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/jomardyan/LS-hosting-benchmarks\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-25T00:00:00+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-20T12:31:39+00:00\n"
+"Project-Id-Version: LS Hosting Benchmarks 1.1.2\n"
+"Report-Msgid-Bugs-To: https://github.com/jomardyan/LS-hosting-benchmarks/issues\n"
 "X-Domain: wp-hosting-benchmark\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
+#: wp-hosting-benchmark.php:4
+#: src/Admin/Page.php:82
+#: src/Admin/Page.php:83
+#: src/Admin/Page.php:216
 msgid "LS Hosting Benchmarks"
 msgstr ""
 
 #. Description of the plugin
-msgid "Run a multi-test hosting benchmark from the WordPress admin, score the result against tiered hosting profiles, and review trends over time."
+#: wp-hosting-benchmark.php:5
+msgid "Benchmarks the hosting performance of the WordPress site where it is installed."
+msgstr ""
+
+#. Author of the plugin
+#: wp-hosting-benchmark.php:9
+msgid "Hayk Jomardyan - Lolisoft"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:58
+#: src/Admin/Compare_Page.php:79
+msgid "Compare benchmark runs"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:59
+#: src/Admin/Page.php:817
+msgid "Compare runs"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:73
+#: src/Admin/Page.php:203
+#: src/Admin/Settings_Page.php:112
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: src/Admin/Compare_Page.php:82
+msgid "You need at least two stored benchmark runs to use the comparison view."
+msgstr ""
+
+#: src/Admin/Compare_Page.php:95
+#: src/Admin/Compare_Page.php:161
+msgid "Run A"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:98
+#: src/Admin/Compare_Page.php:162
+msgid "Run B"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:101
+msgid "Compare"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:109
+msgid "One of the selected runs could not be loaded. Please pick valid runs from the dropdowns above."
+msgstr ""
+
+#: src/Admin/Compare_Page.php:115
+msgid "Please pick two different runs to compare."
+msgstr ""
+
+#. translators: 1: created at, 2: intensity, 3: score
+#: src/Admin/Compare_Page.php:140
+#, php-format
+msgid "%1$s — %2$s (score %3$d)"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:158
+msgid "Summary"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:160
+msgid "Metric"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:163
+msgid "Difference (B − A)"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:167
+msgid "Recorded at"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:168
+#: src/Admin/Page.php:483
+#: src/Admin/Page.php:573
+#: src/Admin/Page.php:831
+msgid "Intensity"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:169
+#: src/Admin/Page.php:563
+msgid "Overall score"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:170
+msgid "Confidence (%)"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:171
+msgid "Total runtime (ms)"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:213
+msgid "Per-test results"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:215
+#: src/Admin/Page.php:788
+#: src/Admin/Page.php:792
+msgid "Test"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:216
+msgid "Run A status"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:217
+msgid "Run A value"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:218
+msgid "Run B status"
+msgstr ""
+
+#: src/Admin/Compare_Page.php:219
+msgid "Run B value"
+msgstr ""
+
+#: src/Admin/Page.php:97
+msgid "LS Hosting Benchmarks Dashboard"
+msgstr ""
+
+#: src/Admin/Page.php:98
+msgid "Dashboard"
+msgstr ""
+
+#: src/Admin/Page.php:127
+msgid "The benchmark run could not be completed."
+msgstr ""
+
+#: src/Admin/Page.php:154
+msgid "The benchmark history could not be cleared."
+msgstr ""
+
+#: src/Admin/Page.php:176
+msgid "The selected benchmark run could not be found."
+msgstr ""
+
+#: src/Admin/Page.php:189
+msgid "The benchmark run could not be deleted."
+msgstr ""
+
+#: src/Admin/Page.php:217
+msgid "Run short, hosting-safe benchmarks from the admin area, review real-world WordPress performance signals, and translate the results into a clear hosting verdict."
+msgstr ""
+
+#: src/Admin/Page.php:222
+msgid "Selected report:"
+msgstr ""
+
+#. translators: 1: formatted value for %1$s, 2: formatted value for %2$s, 3: formatted value for %3$s. Message: Score %1$s, confidence %2$s%%, recorded %3$s.
+#: src/Admin/Page.php:225
+#, php-format
+msgid "Score %1$s, confidence %2$s%%, recorded %3$s."
+msgstr ""
+
+#: src/Admin/Page.php:228
+msgid "Run a benchmark to generate a live hosting verdict."
+msgstr ""
+
+#: src/Admin/Page.php:256
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: src/Admin/Page.php:274
+msgid "The selected benchmark run could not be found. Showing the latest available report instead."
+msgstr ""
+
+#: src/Admin/Page.php:287
+msgid "Benchmark run completed."
+msgstr ""
+
+#: src/Admin/Page.php:289
+msgid "Benchmark run deleted."
+msgstr ""
+
+#: src/Admin/Page.php:291
+msgid "Benchmark history cleared."
+msgstr ""
+
+#: src/Admin/Page.php:371
+msgid "High intensity runs more iterations. It remains shared-hosting safe, but it should only be used when you can tolerate a slightly longer admin request."
+msgstr ""
+
+#: src/Admin/Page.php:372
+msgid "Delete this benchmark run? This cannot be undone."
+msgstr ""
+
+#: src/Admin/Page.php:373
+msgid "This clears all stored benchmark history. Continue?"
+msgstr ""
+
+#: src/Admin/Page.php:374
+msgid "Running..."
+msgstr ""
+
+#: src/Admin/Page.php:375
+msgid "Deleting..."
+msgstr ""
+
+#: src/Admin/Page.php:376
+msgid "Clearing..."
+msgstr ""
+
+#: src/Admin/Page.php:477
+#: src/Admin/Page.php:497
+msgid "Run benchmark"
+msgstr ""
+
+#: src/Admin/Page.php:479
+msgid "Use Low for a quick health check, Standard for routine benchmarking, and High when you want a denser sample and can spare a slightly longer admin request."
+msgstr ""
+
+#: src/Admin/Page.php:503
+msgid "Export or reset"
+msgstr ""
+
+#: src/Admin/Page.php:505
+msgid "Export the currently selected report as JSON or CSV, or clear stored history if you want to start a fresh measurement series."
+msgstr ""
+
+#. translators: 1: formatted value for %s. Message: Selected run: %s
+#: src/Admin/Page.php:509
+#, php-format
+msgid "Selected run: %s"
+msgstr ""
+
+#: src/Admin/Page.php:511
+msgid "Export JSON"
+msgstr ""
+
+#: src/Admin/Page.php:512
+msgid "Export CSV"
+msgstr ""
+
+#: src/Admin/Page.php:515
+msgid "Run a benchmark to enable JSON or CSV export."
+msgstr ""
+
+#: src/Admin/Page.php:521
+msgid "Clear all history"
+msgstr ""
+
+#: src/Admin/Page.php:536
+msgid "Performance snapshot"
+msgstr ""
+
+#: src/Admin/Page.php:537
+msgid "Benchmark summary"
+msgstr ""
+
+#: src/Admin/Page.php:538
+msgid "This report converts raw benchmark data into a quick verdict you can share with a site owner, hosting provider, or developer without digging through every row first."
+msgstr ""
+
+#: src/Admin/Page.php:544
+msgid "No benchmarks have been recorded yet."
+msgstr ""
+
+#: src/Admin/Page.php:568
+msgid "Final verdict"
+msgstr ""
+
+#: src/Admin/Page.php:572
+#: src/Admin/Page.php:831
+msgid "Confidence"
+msgstr ""
+
+#: src/Admin/Page.php:573
+msgid "Benchmark profile used for this run"
+msgstr ""
+
+#: src/Admin/Page.php:574
+msgid "Total runtime"
+msgstr ""
+
+#: src/Admin/Page.php:574
+#: src/Benchmark/Runner.php:719
+#: src/Benchmark/Runner.php:798
+#: src/Benchmark/Runner.php:853
+#: src/Benchmark/Runner.php:933
+msgid "ms"
+msgstr ""
+
+#: src/Admin/Page.php:574
+msgid "Total request time spent on the benchmark"
+msgstr ""
+
+#: src/Admin/Page.php:575
+msgid "Runtime impact"
+msgstr ""
+
+#: src/Admin/Page.php:575
+#: src/Admin/Page.php:602
+#: src/Admin/Page.php:797
+#: src/Admin/Page.php:878
+msgid "N/A"
+msgstr ""
+
+#. translators: %d: runtime percentage in the overall score.
+#: src/Admin/Page.php:575
+#, php-format
+msgid "End-to-end runtime contributes %d%% of the overall score"
+msgstr ""
+
+#. translators: %d: runtime percentage in the overall score.
+#: src/Admin/Page.php:576
+msgid "Watch area"
+msgstr ""
+
+#: src/Admin/Page.php:576
+msgid "Balanced"
+msgstr ""
+
+#. translators: %d: lowest measured category score out of 100.
+#: src/Admin/Page.php:576
+#, php-format
+msgid "Lowest measured category at %d/100"
+msgstr ""
+
+#. translators: %d: lowest measured category score out of 100.
+#: src/Admin/Page.php:576
+msgid "No weak measured category detected"
+msgstr ""
+
+#. translators: 1: formatted value for %d. Message: %d successful
+#: src/Admin/Page.php:580
+#, php-format
+msgid "%d successful"
+msgstr ""
+
+#. translators: 1: formatted value for %d. Message: %d failed
+#: src/Admin/Page.php:582
+#, php-format
+msgid "%d failed"
+msgstr ""
+
+#. translators: 1: formatted value for %d. Message: %d unavailable
+#: src/Admin/Page.php:584
+#, php-format
+msgid "%d unavailable"
+msgstr ""
+
+#. translators: 1: formatted value for %s. Message: Recorded %s
+#: src/Admin/Page.php:586
+#, php-format
+msgid "Recorded %s"
+msgstr ""
+
+#: src/Admin/Page.php:591
+msgid "Category performance"
+msgstr ""
+
+#: src/Admin/Page.php:594
+msgid "Category scores are unavailable for this run."
+msgstr ""
+
+#. translators: 1: formatted value for %d. Message: %d measured tests in this category
+#: src/Admin/Page.php:605
+#, php-format
+msgid "%d measured tests in this category"
+msgstr ""
+
+#. translators: 1: formatted value for %1$d, 2: formatted value for %2$d, 3: formatted value for %3$d. Message: Category scores form %1$d%% of the overall score (base score: %2$d/100). Total runtime contributes the remaining %3$d%%, so very slow end-to-end runs are penalized even when individual tests look strong.
+#: src/Admin/Page.php:612
+#, php-format
+msgid "Category scores form %1$d%% of the overall score (base score: %2$d/100). Total runtime contributes the remaining %3$d%%, so very slow end-to-end runs are penalized even when individual tests look strong."
+msgstr ""
+
+#: src/Admin/Page.php:615
+msgid "Recommendations"
+msgstr ""
+
+#: src/Admin/Page.php:635
+msgid "Reading the results"
+msgstr ""
+
+#: src/Admin/Page.php:636
+msgid "How to interpret this report"
+msgstr ""
+
+#: src/Admin/Page.php:637
+msgid "Use this guide to explain what the benchmark means to a site owner or to decide where to optimize first."
+msgstr ""
+
+#. translators: 1: formatted value for %1$s, 2: formatted value for %2$s. Message: Current reading: %1$s overall with %2$s confidence. Overall now blends category quality with total runtime impact.
+#: src/Admin/Page.php:644
+#, php-format
+msgid "Current reading: %1$s overall with %2$s confidence. Overall now blends category quality with total runtime impact."
+msgstr ""
+
+#: src/Admin/Page.php:651
+msgid "Run the benchmark once, then use the guide below to understand what the numbers mean."
+msgstr ""
+
+#: src/Admin/Page.php:657
+msgid "Score guide"
+msgstr ""
+
+#: src/Admin/Page.php:659
+msgid "Excellent headroom for most WordPress workloads."
+msgstr ""
+
+#: src/Admin/Page.php:660
+msgid "Good performance for most production sites, with only targeted tuning likely needed."
+msgstr ""
+
+#: src/Admin/Page.php:661
+msgid "Fair performance. The site is usable, but optimization work is likely worthwhile."
+msgstr ""
+
+#: src/Admin/Page.php:662
+msgid "Needs attention. Investigate slow database work, missing cache coverage, filesystem latency, or loopback restrictions."
+msgstr ""
+
+#: src/Admin/Page.php:667
+msgid "Confidence guide"
+msgstr ""
+
+#: src/Admin/Page.php:669
+msgid "Most planned tests completed, so the score is a reliable summary of the host."
+msgstr ""
+
+#: src/Admin/Page.php:670
+msgid "Some tests were limited, skipped, or unavailable. Use the score with context."
+msgstr ""
+
+#: src/Admin/Page.php:671
+msgid "Too many tests were blocked or failed. Treat the score as directional rather than final."
+msgstr ""
+
+#: src/Admin/Page.php:676
+msgid "Detailed table guide"
+msgstr ""
+
+#: src/Admin/Page.php:678
+msgid "Success means the test completed. Failed means the test ran into a real problem. Unavailable usually means the host blocked or could not support that test."
+msgstr ""
+
+#: src/Admin/Page.php:679
+msgid "Lower duration is better for time-based tests. Higher ops/sec is better for throughput-based tests."
+msgstr ""
+
+#: src/Admin/Page.php:680
+msgid "Raw metric is the original measured value before the plugin converts it into a 0-100 score."
+msgstr ""
+
+#: src/Admin/Page.php:685
+msgid "Best way to compare runs"
+msgstr ""
+
+#: src/Admin/Page.php:687
+msgid "Compare runs taken at the same intensity level. Standard and high-intensity results are not meant to be mixed directly."
+msgstr ""
+
+#: src/Admin/Page.php:688
+msgid "Use recommendations and weak category scores to decide what to tune first."
+msgstr ""
+
+#: src/Admin/Page.php:689
+msgid "Re-run the benchmark after host, cache, database, theme, or plugin changes to see whether performance improved or regressed."
+msgstr ""
+
+#: src/Admin/Page.php:707
+msgid "PHP version"
+msgstr ""
+
+#: src/Admin/Page.php:712
+msgid "WordPress version"
+msgstr ""
+
+#: src/Admin/Page.php:717
+msgid "Database version"
+msgstr ""
+
+#: src/Admin/Page.php:722
+msgid "Active object cache status"
+msgstr ""
+
+#: src/Admin/Page.php:727
+msgid "Memory limit"
+msgstr ""
+
+#: src/Admin/Page.php:732
+msgid "Max execution time"
+msgstr ""
+
+#: src/Admin/Page.php:737
+msgid "Server software"
+msgstr ""
+
+#: src/Admin/Page.php:745
+msgid "Environment context"
+msgstr ""
+
+#: src/Admin/Page.php:746
+msgid "Environment details"
+msgstr ""
+
+#: src/Admin/Page.php:747
+msgid "These values describe the runtime environment that produced the selected benchmark report."
+msgstr ""
+
+#: src/Admin/Page.php:769
+msgid "Deep dive"
+msgstr ""
+
+#: src/Admin/Page.php:770
+msgid "Detailed result table"
+msgstr ""
+
+#: src/Admin/Page.php:771
+msgid "Use this table when you want to inspect the exact benchmark rows behind the verdict, including raw metrics and failure messages."
+msgstr ""
+
+#: src/Admin/Page.php:776
+msgid "Detailed results will appear after the first benchmark run."
+msgstr ""
+
+#: src/Admin/Page.php:780
+msgid "Read each row as one benchmark. Compare like-for-like tests, use duration and ops/sec together, and treat the message column as the first place to look when a result is failed or unavailable."
+msgstr ""
+
+#: src/Admin/Page.php:783
+msgid "No detailed result rows are available for this run."
+msgstr ""
+
+#: src/Admin/Page.php:788
+#: src/Admin/Page.php:793
+msgid "Category"
+msgstr ""
+
+#: src/Admin/Page.php:788
+#: src/Admin/Page.php:794
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Page.php:788
+#: src/Admin/Page.php:795
+msgid "Duration (ms)"
+msgstr ""
+
+#: src/Admin/Page.php:788
+#: src/Admin/Page.php:796
+msgid "Operations"
+msgstr ""
+
+#: src/Admin/Page.php:788
+#: src/Admin/Page.php:797
+msgid "Ops/sec"
+msgstr ""
+
+#: src/Admin/Page.php:788
+#: src/Admin/Page.php:798
+msgid "Raw metric"
+msgstr ""
+
+#: src/Admin/Page.php:788
+#: src/Admin/Page.php:799
+msgid "Message"
+msgstr ""
+
+#: src/Admin/Page.php:799
+msgid "Completed successfully."
+msgstr ""
+
+#: src/Admin/Page.php:818
+msgid "Benchmark history"
+msgstr ""
+
+#: src/Admin/Page.php:819
+msgid "Use history to compare hosting changes over time. Select a run to refresh the verdict, summary, and detailed results for that measurement."
+msgstr ""
+
+#: src/Admin/Page.php:824
+msgid "No history is stored yet. Run a benchmark to start comparing results over time."
+msgstr ""
+
+#: src/Admin/Page.php:831
+msgid "Date"
+msgstr ""
+
+#: src/Admin/Page.php:831
+msgid "Score"
+msgstr ""
+
+#: src/Admin/Page.php:831
+msgid "Results"
+msgstr ""
+
+#: src/Admin/Page.php:831
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/Page.php:838
+msgid "Current selected report: "
+msgstr ""
+
+#. translators: 1: formatted value for %1$d, 2: formatted value for %2$d, 3: formatted value for %3$d. Message: %1$d success, %2$d failed, %3$d unavailable
+#: src/Admin/Page.php:843
+#, php-format
+msgid "%1$d success, %2$d failed, %3$d unavailable"
+msgstr ""
+
+#. translators: 1: formatted value for %s. Message: View benchmark from %s
+#: src/Admin/Page.php:846
+#, php-format
+msgid "View benchmark from %s"
+msgstr ""
+
+#: src/Admin/Page.php:846
+msgid "View"
+msgstr ""
+
+#. translators: 1: formatted value for %s. Message: Export benchmark from %s as JSON
+#: src/Admin/Page.php:848
+#, php-format
+msgid "Export benchmark from %s as JSON"
+msgstr ""
+
+#: src/Admin/Page.php:848
+msgid "JSON"
+msgstr ""
+
+#. translators: 1: formatted value for %s. Message: Export benchmark from %s as CSV
+#: src/Admin/Page.php:850
+#, php-format
+msgid "Export benchmark from %s as CSV"
+msgstr ""
+
+#: src/Admin/Page.php:850
+msgid "CSV"
+msgstr ""
+
+#. translators: 1: formatted value for %s. Message: Delete benchmark from %s
+#: src/Admin/Page.php:861
+#, php-format
+msgid "Delete benchmark from %s"
+msgstr ""
+
+#: src/Admin/Page.php:861
+msgid "Delete"
+msgstr ""
+
+#. translators: 1: metric label, 2: metric value
+#: src/Admin/Page.php:887
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: 1: metric label, 2: metric value, 3: metric unit
+#: src/Admin/Page.php:895
+#, php-format
+msgid "%1$s: %2$s %3$s"
+msgstr ""
+
+#: src/Admin/Page.php:911
+msgid "Success"
+msgstr ""
+
+#: src/Admin/Page.php:912
+msgid "Failed"
+msgstr ""
+
+#: src/Admin/Page.php:913
+#: src/Admin/Page.php:968
+#: src/Benchmark/Runner.php:965
+msgid "Unavailable"
+msgstr ""
+
+#: src/Admin/Page.php:916
+msgid "Unknown"
+msgstr ""
+
+#: src/Admin/Page.php:932
+msgid "Unknown date"
+msgstr ""
+
+#: src/Admin/Page.php:956
+#: src/Benchmark/Runner.php:53
+msgid "Standard"
+msgstr ""
+
+#. translators: %s: number of seconds
+#: src/Admin/Page.php:976
+#, php-format
+msgid "%s second"
+msgid_plural "%s seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Page.php:1050
+msgid "Fast and ready for production"
+msgstr ""
+
+#: src/Admin/Page.php:1051
+msgid "Core WordPress paths are performing strongly, and the host shows good headroom for normal editorial, plugin, and admin workloads."
+msgstr ""
+
+#: src/Admin/Page.php:1053
+msgid "Strong day-to-day performance"
+msgstr ""
+
+#: src/Admin/Page.php:1054
+msgid "The site should feel responsive for routine WordPress work, with only targeted tuning likely needed in the weaker areas."
+msgstr ""
+
+#: src/Admin/Page.php:1056
+msgid "Usable with room to optimize"
+msgstr ""
+
+#: src/Admin/Page.php:1057
+msgid "The host can run the site reliably, but heavier queries, cache misses, or plugin overhead may become noticeable during busy periods."
+msgstr ""
+
+#: src/Admin/Page.php:1059
+msgid "Performance needs attention"
+msgstr ""
+
+#: src/Admin/Page.php:1060
+msgid "The benchmark found enough friction that administrators or visitors may feel slowdowns during normal WordPress work."
+msgstr ""
+
+#. translators: 1: formatted value for %s. Message: Watch %s first when you optimize next.
+#: src/Admin/Page.php:1065
+#, php-format
+msgid "Watch %s first when you optimize next."
+msgstr ""
+
+#: src/Admin/Page.php:1069
+msgid "Coverage was partial, so treat this verdict as directional rather than absolute."
+msgstr ""
+
+#. translators: 1: formatted value for %d. Message: Overall benchmark score %d out of 100
+#: src/Admin/Page.php:1089
+#, php-format
+msgid "Overall benchmark score %d out of 100"
+msgstr ""
+
+#: src/Admin/Page.php:1112
+msgid "Excellent"
+msgstr ""
+
+#: src/Admin/Page.php:1116
+msgid "Good"
+msgstr ""
+
+#: src/Admin/Page.php:1120
+msgid "Fair"
+msgstr ""
+
+#: src/Admin/Page.php:1123
+msgid "Needs attention"
+msgstr ""
+
+#: src/Admin/Page.php:1134
+msgid "High reliability"
+msgstr ""
+
+#: src/Admin/Page.php:1138
+msgid "Partial coverage"
+msgstr ""
+
+#: src/Admin/Page.php:1141
+msgid "Directional only"
+msgstr ""
+
+#: src/Admin/Page.php:1188
+msgid "no change"
+msgstr ""
+
+#. translators: %d: positive change in the score.
+#: src/Admin/Page.php:1188
+#, php-format
+msgid "+%d points overall"
+msgstr ""
+
+#. translators: %d: positive change in the score.
+#: src/Admin/Page.php:1188
+#, php-format
+msgid "%d points overall"
+msgstr ""
+
+#. translators: 1: formatted value for %1$d, 2: formatted value for %2$s. Message: Trend across %1$d runs: %2$s
+#: src/Admin/Page.php:1191
+#, php-format
+msgid "Trend across %1$d runs: %2$s"
+msgstr ""
+
+#: src/Admin/Page.php:1192
+msgid "Overall score trend"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:48
+#: src/Admin/Settings_Page.php:120
+msgid "LS Hosting Benchmarks Settings"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:49
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:121
+msgid "Configure the default benchmark behaviour, retention, scheduled runs, and which tests should be included."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:125
+msgid "Defaults"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:129
+msgid "Default intensity"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:132
+msgid "Low — quick health check"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:133
+msgid "Standard — routine benchmarking (recommended)"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:134
+msgid "High — denser sample, longer admin request"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:139
+msgid "Used as the pre-selected intensity on the dashboard and for scheduled benchmark runs."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:143
+msgid "History retention"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:145
+msgid "runs"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:146
+msgid "How many benchmark runs are kept in history. Older runs are dropped automatically. Allowed range: 1–200."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:150
+msgid "Scheduled benchmarks"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:153
+msgid "Disabled (run manually)"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:154
+msgid "Daily (via WP-Cron)"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:155
+msgid "Weekly (via WP-Cron)"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:160
+msgid "Scheduled runs use the default intensity setting and rely on WP-Cron. They are skipped if another scheduled benchmark is in progress."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:166
+msgid "Excluded tests"
+msgstr ""
+
+#: src/Admin/Settings_Page.php:167
+msgid "Check the tests you want to skip. Leave at least one test enabled. Compare scores only across runs with the same tests."
+msgstr ""
+
+#: src/Admin/Settings_Page.php:180
+msgid "Skip this test on every run"
+msgstr ""
+
+#: src/Benchmark/Runner.php:49
+msgid "Low"
+msgstr ""
+
+#: src/Benchmark/Runner.php:50
+msgid "Fastest and safest sample size for constrained shared hosting."
+msgstr ""
+
+#: src/Benchmark/Runner.php:54
+msgid "Balanced default profile for routine benchmark runs."
+msgstr ""
+
+#: src/Benchmark/Runner.php:57
+msgid "High"
+msgstr ""
+
+#: src/Benchmark/Runner.php:58
+msgid "Runs more iterations while staying inside shared-hosting-safe limits."
+msgstr ""
+
+#: src/Benchmark/Runner.php:84
+msgid "Enable at least one benchmark in Settings before running a test."
+msgstr ""
+
+#: src/Benchmark/Runner.php:97
+#: src/Benchmark/Time_Guard.php:64
+msgid "Skipped to avoid reaching the server execution time limit."
+msgstr ""
+
+#: src/Benchmark/Runner.php:111
+msgid "The benchmark stopped early to stay within the server execution time limit."
+msgstr ""
+
+#: src/Benchmark/Runner.php:116
+#: src/Benchmark/Runner.php:118
+msgid "This benchmark test failed unexpectedly."
+msgstr ""
+
+#: src/Benchmark/Runner.php:169
+#: src/Benchmark/Runner.php:211
+#: src/Benchmark/Runner.php:268
+#: src/Benchmark/Runner.php:322
+#: src/Benchmark/Runner.php:387
+#: src/Benchmark/Runner.php:524
+#: src/Benchmark/Runner.php:591
+#: src/Benchmark/Runner.php:648
+msgid "Throughput"
+msgstr ""
+
+#: src/Benchmark/Runner.php:171
+#: src/Benchmark/Runner.php:213
+#: src/Benchmark/Runner.php:324
+#: src/Benchmark/Runner.php:389
+#: src/Benchmark/Runner.php:593
+#: src/Benchmark/Runner.php:650
+msgid "ops/s"
+msgstr ""
+
+#: src/Benchmark/Runner.php:270
+#: src/Benchmark/Runner.php:526
+msgid "KiB/s"
+msgstr ""
+
+#: src/Benchmark/Runner.php:310
+msgid "Database read benchmark could not read the site URL option."
+msgstr ""
+
+#: src/Benchmark/Runner.php:359
+msgid "The temporary benchmark payload could not be encoded as JSON."
+msgstr ""
+
+#: src/Benchmark/Runner.php:368
+msgid "A temporary benchmark option could not be written."
+msgstr ""
+
+#: src/Benchmark/Runner.php:426
+msgid "The autoloaded options footprint could not be measured."
+msgstr ""
+
+#: src/Benchmark/Runner.php:438
+msgid "Autoloaded data"
+msgstr ""
+
+#: src/Benchmark/Runner.php:440
+msgid "KiB"
+msgstr ""
+
+#: src/Benchmark/Runner.php:477
+msgid "The uploads benchmark directory could not be created."
+msgstr ""
+
+#: src/Benchmark/Runner.php:489
+msgid "A temporary benchmark file could not be written."
+msgstr ""
+
+#: src/Benchmark/Runner.php:495
+msgid "A temporary benchmark file could not be read back reliably."
+msgstr ""
+
+#: src/Benchmark/Runner.php:552
+msgid "No persistent object cache drop-in is active."
+msgstr ""
+
+#: src/Benchmark/Runner.php:566
+msgid "The object cache could not store a benchmark value."
+msgstr ""
+
+#: src/Benchmark/Runner.php:573
+msgid "The object cache returned an unexpected benchmark value."
+msgstr ""
+
+#: src/Benchmark/Runner.php:623
+msgid "A benchmark transient could not be written."
+msgstr ""
+
+#: src/Benchmark/Runner.php:630
+msgid "A benchmark transient could not be read back reliably."
+msgstr ""
+
+#: src/Benchmark/Runner.php:697
+msgid "The content query benchmark returned an unexpected result set."
+msgstr ""
+
+#: src/Benchmark/Runner.php:717
+msgid "Average query latency"
+msgstr ""
+
+#: src/Benchmark/Runner.php:768
+msgid "The REST posts benchmark returned an unexpected HTTP status."
+msgstr ""
+
+#: src/Benchmark/Runner.php:781
+msgid "The REST posts benchmark returned an unexpected JSON payload."
+msgstr ""
+
+#: src/Benchmark/Runner.php:796
+msgid "Average latency"
+msgstr ""
+
+#: src/Benchmark/Runner.php:836
+msgid "The loopback request returned an unexpected HTTP status."
+msgstr ""
+
+#: src/Benchmark/Runner.php:851
+msgid "Latency"
+msgstr ""
+
+#: src/Benchmark/Runner.php:880
+msgid "Authenticated cookies were not available for the internal bootstrap probe."
+msgstr ""
+
+#: src/Benchmark/Runner.php:908
+msgid "The internal bootstrap probe returned an unexpected HTTP status."
+msgstr ""
+
+#: src/Benchmark/Runner.php:921
+msgid "The internal bootstrap probe returned an unexpected response."
+msgstr ""
+
+#: src/Benchmark/Runner.php:931
+msgid "Bootstrap"
+msgstr ""
+
+#: src/Benchmark/Runner.php:962
+msgid "Persistent object cache detected"
+msgstr ""
+
+#: src/Benchmark/Runner.php:962
+msgid "No persistent object cache detected"
+msgstr ""
+
+#: src/Benchmark/Runner.php:964
+msgid "Unlimited"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1084
+msgid "PHP execution speed"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1091
+msgid "CPU calculation speed"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1098
+msgid "Memory allocation speed"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1105
+msgid "WordPress database read speed"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1112
+msgid "WordPress database write speed"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1119
+msgid "Autoloaded options footprint"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1126
+msgid "Filesystem write and read speed"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1133
+msgid "Object cache performance"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1140
+msgid "Transient API performance"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1147
+msgid "Real-world content query performance"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1154
+msgid "REST posts collection latency"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1161
+msgid "HTTP loopback request latency"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1168
+msgid "Basic WordPress bootstrap timing"
+msgstr ""
+
+#: src/Benchmark/Runner.php:1335
+msgid "Overall performance is below the expected range for comfortable WordPress administration. Review hosting plan limits, plugin load, and PHP version first."
+msgstr ""
+
+#: src/Benchmark/Runner.php:1339
+msgid "PHP and CPU throughput is modest. Prioritize a current PHP release, trim heavy plugins, and avoid synchronous work on admin requests."
+msgstr ""
+
+#: src/Benchmark/Runner.php:1343
+msgid "Database operations are comparatively slow. Review autoloaded options, slow queries, and database server sizing."
+msgstr ""
+
+#: src/Benchmark/Runner.php:1347
+msgid "Uploads storage is relatively slow. Avoid large synchronous file work and offload image processing when possible."
+msgstr ""
+
+#: src/Benchmark/Runner.php:1351
+msgid "Loopback or bootstrap timing is slow. Check local DNS, HTTPS configuration, and server-level loopback support."
+msgstr ""
+
+#: src/Benchmark/Runner.php:1355
+msgid "Real-world WordPress request handling is modest. Review heavy theme logic, archive queries, and REST API filters or middleware."
+msgstr ""
+
+#: src/Benchmark/Runner.php:1360
+msgid "No persistent object cache was detected. Redis or Memcached can improve WordPress admin, cache, and transient-heavy workloads."
+msgstr ""
+
+#: src/Benchmark/Runner.php:1364
+msgid "Autoloaded options are above the commonly recommended range. Review large autoloaded plugin or theme settings to reduce every-request overhead."
+msgstr ""
+
+#. translators: %1$s: benchmark test label, %2$s: status message
+#: src/Benchmark/Runner.php:1370
+#, php-format
+msgid "%1$s reported: %2$s"
+msgstr ""
+
+#. translators: 1: fallback message, 2: HTTP status code
+#: src/Benchmark/Runner.php:1441
+#, php-format
+msgid "%1$s Status code: %2$d."
+msgstr ""
+
+#: src/Benchmark/Scorer.php:21
+msgid "PHP and CPU"
+msgstr ""
+
+#: src/Benchmark/Scorer.php:25
+msgid "Database"
+msgstr ""
+
+#: src/Benchmark/Scorer.php:29
+msgid "Filesystem"
+msgstr ""
+
+#: src/Benchmark/Scorer.php:33
+msgid "Cache"
+msgstr ""
+
+#: src/Benchmark/Scorer.php:37
+msgid "Network loopback"
+msgstr ""
+
+#: src/Benchmark/Scorer.php:41
+msgid "Real-world WordPress"
+msgstr ""
+
+#. translators: %s: benchmark label
+#: src/Benchmark/Time_Guard.php:81
+#, php-format
+msgid "The benchmark stopped while running %s to stay within the server execution limit."
+msgstr ""
+
+#. translators: 1: run id, 2: overall score, 3: confidence.
+#: src/CLI/Command.php:91
+#, php-format
+msgid "Benchmark complete (id %1$s): score %2$d/100, confidence %3$d%%."
+msgstr ""
+
+#: src/CLI/Command.php:117
+msgid "No benchmark runs have been recorded yet."
+msgstr ""
+
+#: src/CLI/Command.php:152
+msgid "A run id is required."
+msgstr ""
+
+#: src/CLI/Command.php:164
+msgid "Run deleted."
+msgstr ""
+
+#: src/CLI/Command.php:166
+msgid "No run with that id was found."
+msgstr ""
+
+#: src/CLI/Command.php:188
+msgid "No matching benchmark run could be found."
+msgstr ""
+
+#: src/CLI/Command.php:195
+#: src/Export/Json_Exporter.php:68
+msgid "The benchmark run could not be encoded as JSON."
+msgstr ""
+
+#: src/Export/Csv_Exporter.php:51
+msgid "The CSV export request could not be verified."
+msgstr ""
+
+#: src/Export/Csv_Exporter.php:55
+#: src/Export/Json_Exporter.php:55
+msgid "You do not have permission to export benchmark results."
+msgstr ""
+
+#: src/Export/Csv_Exporter.php:61
+#: src/Export/Json_Exporter.php:61
+msgid "The requested benchmark run could not be found."
+msgstr ""
+
+#: src/Export/Csv_Exporter.php:74
+msgid "The CSV export stream could not be opened."
+msgstr ""
+
+#: src/Export/Json_Exporter.php:51
+msgid "The export request could not be verified."
+msgstr ""
+
+#: src/Health/Site_Health.php:54
+msgid "LS Hosting Benchmarks report"
+msgstr ""
+
+#: src/Health/Site_Health.php:59
+msgid "LS Hosting Benchmarks loopback latency"
+msgstr ""
+
+#: src/Health/Site_Health.php:73
+#: src/Health/Site_Health.php:124
+msgid "Open LS Hosting Benchmarks"
+msgstr ""
+
+#: src/Health/Site_Health.php:77
+msgid "No hosting benchmark has been run yet."
+msgstr ""
+
+#: src/Health/Site_Health.php:80
+#: src/Health/Site_Health.php:108
+#: src/Health/Site_Health.php:130
+#: src/Health/Site_Health.php:168
+msgid "Performance"
+msgstr ""
+
+#: src/Health/Site_Health.php:83
+msgid "Run the hosting benchmark at least once to capture a baseline of your server performance."
+msgstr ""
+
+#. translators: %d: benchmark overall score 0–100.
+#: src/Health/Site_Health.php:100
+#, php-format
+msgid "Latest hosting benchmark overall score: %d/100."
+msgstr ""
+
+#: src/Health/Site_Health.php:111
+msgid "This score combines PHP, database, filesystem, cache, application, and network signals captured during the last benchmark run."
+msgstr ""
+
+#: src/Health/Site_Health.php:127
+msgid "Loopback latency not measured yet."
+msgstr ""
+
+#: src/Health/Site_Health.php:133
+msgid "Run a benchmark to capture an HTTP loopback latency measurement."
+msgstr ""
+
+#. translators: %s: latency in milliseconds.
+#: src/Health/Site_Health.php:163
+#, php-format
+msgid "Loopback latency: %s ms"
+msgstr ""
+
+#: src/Health/Site_Health.php:171
+msgid "Lower loopback latency means WordPress can talk to itself faster, which improves admin-ajax, cron, and REST workflows."
+msgstr ""
+
+#: src/Plugin.php:185
+msgid "The bootstrap probe only accepts POST requests."
+msgstr ""
+
+#: src/Plugin.php:196
+msgid "The bootstrap probe nonce is invalid."
+msgstr ""
+
+#: src/Plugin.php:205
+msgid "You do not have permission to run bootstrap probes."
+msgstr ""
+
+#: src/Plugin.php:219
+msgid "The bootstrap probe failed unexpectedly."
+msgstr ""
+
+#: src/Storage.php:93
+msgid "The benchmark history option could not be created."
+msgstr ""
+
+#: src/Storage.php:100
+msgid "The benchmark storage schema version could not be updated."
+msgstr ""
+
+#: src/Storage.php:126
+msgid "The benchmark results could not be saved to WordPress options."
+msgstr ""
+
+#: src/Storage.php:245
+msgid "The selected benchmark run could not be deleted."
+msgstr ""
+
+#: src/Storage.php:260
+msgid "The stored benchmark history could not be cleared."
+msgstr ""
+
+#: src/Storage.php:341
+msgid "Temporary benchmark records could not be cleaned up."
+msgstr ""
+
+#. translators: 1: operation failure summary, 2: sanitized database error details.
+#: src/Storage.php:357
+#, php-format
+msgid "%1$s Database error: %2$s"
 msgstr ""

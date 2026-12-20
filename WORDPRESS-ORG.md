@@ -4,6 +4,10 @@ Copyright (c) 2026 Hayk Jomardyan - Lolisoft.
 
 Build with `python tools/build_wordpress_org.py` (Python 3.10+ and PHP 7.4+ for translation tokenization). This produces the exact installation ZIP and its SHA-256/per-file manifest in `wordpress-org/`. ZIP contents are CRC-checked, have one plugin folder each, include the runtime PHP/assets/readable sources/license/COPYRIGHT.txt/BUILD.txt/readme, and preserve existing options, hooks and tables. Directory-only slug/domain mappings are explicit in tools/wordpress-org.json; private installation identities remain unchanged. No dev vendor/node_modules tree or old release ZIP is included.
 
+## Directory identity
+
+The directory edition uses the public name **Lolisoft Hosting Benchmarks** so WordPress.org can derive the intended slug `lolisoft-hosting-benchmarks`. The admin menu retains the short **LS Hosting Benchmarks** label used in the screenshot and on existing installations. The archive includes one complete translation template and the public readme. The repository README contains developer instructions and stays in Git.
+
 ## Upload candidates
 
 - `wordpress-org/lolisoft-hosting-benchmarks.zip` — directory candidate; source `.`.

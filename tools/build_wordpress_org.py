@@ -91,8 +91,15 @@ def payload(plugin):
                 translated = result[filename]
                 if path.suffix in {'.pot', '.po'}:
                     translated = translated.replace(('X-Domain: ' + old).encode(), ('X-Domain: ' + new).encode())
+                    # A directory-only title should not rename the shorter admin menu label.
+                    title = re.search(rb"(?m)^\s*\* Plugin Name: (.+)$", result[plugin['entry']]).group(1)
+                    if path.suffix == '.pot' and b'Project-Id-Version: ' + title + b' ' not in translated:
+                        translated = re.sub(rb'Project-Id-Version: [^\n]+?(?= [0-9]+\.)', b'Project-Id-Version: ' + title, translated, count=1)
+                        translated = re.sub(rb'#\. Plugin Name of the plugin\n#: [^\n]+\n', b'', translated, count=1)
+                        translated += b'\n#. Plugin Name of the plugin\nmsgid ' + json.dumps(title.decode()).encode() + b'\nmsgstr ""\n'
+                result.pop(filename)
                 result[renamed] = translated
-                provenance[renamed] = provenance[filename] | {'derived_catalog': True}
+                provenance[renamed] = provenance.pop(filename) | {'derived_catalog': True}
     required = {plugin['entry'], 'readme.txt', 'LICENSE', 'COPYRIGHT.md', 'BUILD.md'} | set(plugin.get('required', []))
     missing = required - result.keys()
     if missing:
