@@ -67,3 +67,9 @@ See the [Make reference](MAKEFILE.md), [verification guide](docs/repository-veri
 ## License
 
 [GPL-2.0-or-later](LICENSE). Copyright (c) 2026 Hayk Jomardyan - Lolisoft. Existing licenses and third-party notices remain in effect.
+
+## Admin stylesheet maintenance
+
+This plugin ships the [RaisingStars admin kit at 31be35b](https://github.com/jomardyan/RaisingStars/tree/31be35bb778d54ae14a08e75b2faab40781bcd3d/design-system) locally in [`src/Admin/raisingstars-admin.css`](src/Admin/raisingstars-admin.css). Keep `raisingstars-icon.svg` beside each stylesheet. The shared rules apply inside `.rsa-suite`. Keep plugin-specific styles separate.
+
+Check the packaged CSS with `sha256sum` against `ab314dfff0c90585b082b6bea729785d3ffea367133e60f4c1109ecf60a31932`. After updating, refresh cached admin assets and check keyboard focus, disabled buttons, the active tab and long labels at 320px and desktop widths. If the previous styles persist, purge the asset cache and reload the page. To roll back, restore the stylesheet and corresponding local assets from `75411952923d`. No database changes are needed.
