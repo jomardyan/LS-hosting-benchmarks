@@ -1,0 +1,11 @@
+[
+  {
+    "entry": "wp-hosting-benchmark.php",
+    "slug": "lolisoft-hosting-benchmarks",
+    "archive": "wordpress-org/lolisoft-hosting-benchmarks.zip",
+    "constant": "WP_HOSTING_BENCHMARK_VERSION",
+    "required": [
+      "src/Admin/raisingstars-admin.css"
+    ]
+  }
+]
