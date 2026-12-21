@@ -2,6 +2,8 @@
 
 Measure how your WordPress site performs before and after a hosting change, a plugin update or a cache configuration change. Run the same tests twice and use **Compare runs** to see how individual measurements and the overall score changed.
 
+[See the benchmark screens and requirements](https://lolisoft.eu/en/plugins/hosting-benchmarks/?utm_source=github&utm_medium=referral&utm_campaign=ls_plugins&utm_content=hosting-benchmarks_en) · [Opis wtyczki po polsku](https://lolisoft.eu/plugins/hosting-benchmarks/?utm_source=github&utm_medium=referral&utm_campaign=ls_plugins&utm_content=hosting-benchmarks_pl)
+
 ## Install
 
 Requires WordPress 6.5 or later, PHP 7.4 or later and an administrator with `manage_options`. The filesystem test needs write access to the WordPress uploads directory.
